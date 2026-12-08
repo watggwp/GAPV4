@@ -3,6 +3,7 @@ import { startTransition, useCallback, useEffect, useState } from "react";
 import RequestAPI from "../../../../../../assets/js/requestAPI";
 import DateGAP from "../../../../../../assets/core/DateGAP";
 import { Grid, Stack, useTheme } from "@mui/material";
+import ActivityTimeline from "./ActivityTimeline";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 export default function UserLogs({
@@ -17,6 +18,7 @@ export default function UserLogs({
     const [ userAccessChartLogs , setUserAccessChartLogs ] = useState([])
 
     const [ loadingUserAccessLogs , setLoadingUserAccessLogs ] = useState(true)
+    const [ timelineUser , setTimelineUser ] = useState(null)
 
     const requestLogs = useCallback(async (query) => {
         setLoadingUserAccessLogs(true)
@@ -96,6 +98,8 @@ export default function UserLogs({
                         ]}
                         rows={userAccessLogs}
                         loading={loadingUserAccessLogs}
+                        onRowClick={({ row }) => setTimelineUser(row)}
+                        sx={{ "& .MuiDataGrid-row" : { cursor : "pointer" } }}
                         hideFooterPagination
                         hideFooter
                     />
@@ -116,6 +120,15 @@ export default function UserLogs({
                     </LineChart>
                 </ResponsiveContainer>
             </Grid>
+            <ActivityTimeline
+                open={Boolean(timelineUser)}
+                onClose={() => setTimelineUser(null)}
+                userType={userType}
+                userId={timelineUser?.user_id}
+                fullname={timelineUser?.fullname}
+                st={startDate}
+                et={endDate}
+            />
         </Grid>
     )
 }

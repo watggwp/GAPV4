@@ -10,6 +10,7 @@ const {
     createActionCache,
     saveEvents,
     purgeOld,
+    queryTimeline,
 } = require('../../server/core/activityLog');
 
 // Records every query and answers with the scripted results in order.
@@ -103,4 +104,19 @@ test('purgeOld loops until a short chunk', async () => {
     assert.equal(query.calls.length, 3);
     assert.deepEqual(query.calls[0][1], [90, 5000]);
     assert.match(query.calls[0][0], /DELETE FROM activity_log WHERE ts < NOW\(\) - INTERVAL \? DAY LIMIT \?/);
+});
+
+test('queryTimeline pages by 200', async () => {
+    const query = fakeQuery([[{ kind: 2 }]]);
+    const st = new Date(0);
+    const et = new Date(1000);
+    const rows = await queryTimeline(query, { user_type: 1, user_id: 7, st, et, page: 2 });
+    assert.deepEqual(rows, [{ kind: 2 }]);
+    const [sql, params] = query.calls[0];
+    assert.match(sql, /JOIN activity_action a ON a\.id = l\.action_id/);
+    assert.match(sql, /ORDER BY l\.ts DESC, l\.id DESC/);
+    assert.deepEqual(params, [1, 7, st, et, 200, 400]);
+
+    await queryTimeline(query, { user_type: 3, user_id: 1, st, et });
+    assert.deepEqual(query.calls[1][1].slice(-2), [200, 0]);
 });

@@ -7,6 +7,7 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import { useTheme } from "@mui/material";
 import DateRange from "../../../../../../assets/components/DateRange";
 import DateGAP from "../../../../../../assets/core/DateGAP";
+import ActivityTimeline from "../user-access-logs/ActivityTimeline";
 
 export default function AdminAccessLogs({ HrefPage, status }) {
     const { TabOn, titlePageNested } = useAdminContext()
@@ -18,6 +19,7 @@ export default function AdminAccessLogs({ HrefPage, status }) {
     const [adminLogs, setAdminLogs] = useState([])
     const [chartLogs, setChartLogs] = useState([])
     const [loading, setLoading] = useState(true)
+    const [timelineAdmin, setTimelineAdmin] = useState(null)
 
     const requestLogs = useCallback(async () => {
         setLoading(true)
@@ -95,6 +97,8 @@ export default function AdminAccessLogs({ HrefPage, status }) {
                             ]}
                             rows={adminLogs}
                             loading={loading}
+                            onRowClick={({ row }) => setTimelineAdmin(row)}
+                            sx={{ "& .MuiDataGrid-row": { cursor: "pointer" } }}
                             hideFooterPagination
                             hideFooter
                         />
@@ -119,6 +123,15 @@ export default function AdminAccessLogs({ HrefPage, status }) {
                     </ResponsiveContainer>
                 </Grid>
             </Grid>
+            <ActivityTimeline
+                open={Boolean(timelineAdmin)}
+                onClose={() => setTimelineAdmin(null)}
+                userType={3}
+                userId={timelineAdmin?.id}
+                fullname={timelineAdmin?.fullname}
+                st={startDate}
+                et={endDate}
+            />
         </Grid>
     )
 }

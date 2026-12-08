@@ -86,9 +86,23 @@ async function purgeOld(query, days = 90, chunk = 5000) {
     }
 }
 
+// One user's events, newest first, TIMELINE_PAGE rows per page.
+function queryTimeline(query, { user_type, user_id, st, et, page = 0 }) {
+    return query(
+        `SELECT l.ts, a.kind, a.page, a.label
+         FROM activity_log l
+         JOIN activity_action a ON a.id = l.action_id
+         WHERE l.user_type = ? AND l.user_id = ? AND l.ts BETWEEN ? AND ?
+         ORDER BY l.ts DESC, l.id DESC
+         LIMIT ? OFFSET ?`,
+        [user_type, user_id, st, et, TIMELINE_PAGE, page * TIMELINE_PAGE]
+    );
+}
+
 module.exports = {
     USER_TYPE,
     TIMELINE_PAGE,
+    queryTimeline,
     resolveUser,
     sanitizeEvents,
     createActionCache,

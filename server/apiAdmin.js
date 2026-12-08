@@ -10,6 +10,7 @@ const SafeUpdate = require('./core/safeUpdate');
 const MessageLineTemplate = require('./core/messageLineTemplate');
 const SessionLogin = require('./core/sessionLogin');
 const MapsLink = require('./core/mapsLink');
+const { queryTimeline, TIMELINE_PAGE } = require('./core/activityLog');
 const fs = require('fs');
 const path = require('path');
 // โฟลเดอร์เก็บรูปแนบคำแนะนำ (เสิร์ฟผ่าน express.static('app/src/assets/img') ที่ /doctor/report/...)
@@ -3960,6 +3961,51 @@ app.post('/api/admin/report/list', async(req, res) => {
 					})
 				} catch (error) {
 					console.error("Error fetching admin access logs:", error)
+					return res.status(500).json({ status: "error", message: "Database query error" })
+				}
+			}
+		} catch (err) {
+			con.end()
+			if (err == "not pass") res.redirect('/api/logout')
+		}
+	})
+
+	// activity log: one user's page views and clicks (docs/superpowers/specs/2026-12-08-activity-log-design.md)
+	app.post('/api/admin/activity/get', async (req, res) => {
+		let username = req.session.user_username
+		let password = req.session.user_password
+
+		if (!username || !password) {
+			res.redirect('/api/logout')
+			return
+		}
+
+		let con = Database.createConnection(listDB)
+
+		try {
+			const auth = await apifunc.auth(con, username, password, res, "admin")
+			if (auth['result'] === "pass") {
+				con.end()
+
+				const { user_type, user_id, st, et, page } = req.body || {}
+				const toDate = (value) => new Date(typeof value === "string" && isNaN(Number(value)) ? value : Number(value))
+				const start = toDate(st)
+				const end = toDate(et)
+				const userType = Number(user_type)
+				const userId = Number(user_id)
+
+				if (![1, 2, 3].includes(userType) || !Number.isInteger(userId) || isNaN(start) || isNaN(end)) {
+					return res.status(400).json({ status: "error", message: "Invalid parameters" })
+				}
+
+				try {
+					const rows = await queryTimeline(
+						(sql, params) => pool.executeQuery(sql, params),
+						{ user_type: userType, user_id: userId, st: start, et: end, page: Math.max(0, Number(page) || 0) }
+					)
+					return res.status(200).json({ status: "success", rows, hasMore: rows.length === TIMELINE_PAGE })
+				} catch (error) {
+					console.error("Error fetching activity timeline:", error)
 					return res.status(500).json({ status: "error", message: "Database query error" })
 				}
 			}
