@@ -2,6 +2,9 @@ const ConnectPool = require("../connectPool");
 
 module.exports = function UserAccessLogsGAP(connectionPool = new ConnectPool()) {
     return async (req, res, next) => {
+        // the activity log posts every 10 s; counting it would inflate the access report
+        if (req.path === '/api/activity') return next()
+
         const { user_id, account_type, admin_id, role_primary } = req.session
 
         if (user_id && account_type) {

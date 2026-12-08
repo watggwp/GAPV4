@@ -35,6 +35,7 @@ const apiDoctor = require('./apiDoctor');
 const apiFarmer = require('./apiFarmer');
 const apiMessage = require('./apiMessaging');
 const apiPump = require('./apiPump');
+const apiActivity = require('./apiActivity');
 const apiWeatherStation = require('./apiWeatherStation');
 const apiWeatherGreenhouse = require('./apiWeatherGreenhouse');
 const apiEcph = require('./apiEcph');
@@ -354,6 +355,7 @@ module.exports = function appConfig(username, password, hostServer) {
     apiWeatherStation(app, Pool)
     apiWeatherGreenhouse(app, Pool)
     apiPump(app, Pool)
+    apiActivity(app, Pool)
     apiMessage(app, db, Pool, apifunc, dbpackage, listDB, hostServer, io)
 
     apiSchedules(app, Pool)

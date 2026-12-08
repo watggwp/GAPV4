@@ -10,8 +10,19 @@ const schedulePlan = require('./corns/schedulePlan');
 const plantingScheduleReminder = require('./corns/plantingScheduleReminder');
 const checkUnrecorded = require('./corns/checkUnrecorded');
 const checkMismatch = require('./corns/checkMismatch');
+const { purgeOld } = require('./activityLog');
 
 module.exports = function Schedules(connectionPool = new ConnectPool(), socket) {
+    // activity log: keep 90 days (docs/superpowers/specs/2026-12-08-activity-log-design.md)
+    cron.schedule("0 3 * * *", async () => {
+        try {
+            const deleted = await purgeOld((sql, params) => connectionPool.executeQuery(sql, params))
+            console.log(`[activity] purged ${deleted} rows older than 90 days`)
+        } catch (error) {
+            console.error(`[activity] purge error: ${error}`)
+        }
+    })
+
     cron.schedule("0 6 * * *", async () => {
         console.log("Start Schedules GAP")
 
