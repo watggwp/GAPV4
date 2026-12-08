@@ -90,6 +90,12 @@ export function createQueue({ send, now = Date.now, flushSize = 20 }) {
     return { push, flush, size: () => events.length };
 }
 
+// The API is on another origin in production. text/plain keeps the beacon a "simple" request
+// (no CORS preflight, which sendBeacon cannot do); the server parses it as JSON.
+export function beaconBlob(body) {
+    return new Blob([body], { type: 'text/plain' });
+}
+
 let started = false;
 
 // app: 'admin' | 'doctor' | 'farmer'. host: API origin + subpath (as clientMo builds it).
@@ -101,7 +107,7 @@ export function startActivityLog(app, { host = '', basename = '' } = {}) {
     const send = (events, useBeacon) => {
         const body = JSON.stringify({ app, events });
         if (useBeacon && navigator.sendBeacon) {
-            navigator.sendBeacon(url, new Blob([body], { type: 'application/json' }));
+            navigator.sendBeacon(url, beaconBlob(body));
             return;
         }
         fetch(url, {

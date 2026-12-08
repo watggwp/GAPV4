@@ -95,3 +95,30 @@ test('access middleware still logs other paths', async () => {
     assert.equal(pool.calls.length, 1);
     assert.match(pool.calls[0][0], /user_access_logs/);
 });
+
+test('route accepts a text/plain beacon body', async () => {
+    const express = require('express');
+    const http = require('node:http');
+    const pool = fakePool();
+    const app = express();
+    app.use(express.json()); // as in configExpress: skips text/plain
+    app.use((req, res, next) => { req.session = { user_id: 7, account_type: 1 }; next(); });
+    apiActivity(app, pool);
+    const server = app.listen(0);
+    try {
+        const body = JSON.stringify({ app: 'doctor', events: [{ k: 1, p: '/report', l: '', t: Date.now() }] });
+        const status = await new Promise((resolve, reject) => {
+            const req = http.request({
+                port: server.address().port, path: '/api/activity', method: 'POST',
+                headers: { 'content-type': 'text/plain;charset=UTF-8' },
+            }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
+            req.on('error', reject);
+            req.end(body);
+        });
+        assert.equal(status, 204);
+        await flush();
+        assert.ok(pool.calls.some(([sql]) => /INSERT INTO activity_log/.test(sql)), 'beacon body was parsed and saved');
+    } finally {
+        server.close();
+    }
+});

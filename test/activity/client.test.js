@@ -10,6 +10,7 @@ const {
     findTarget,
     labelOf,
     createQueue,
+    beaconBlob,
 } = require('../../app/src/assets/js/activityLog.js');
 
 // Minimal stand-in for a DOM element.
@@ -117,4 +118,10 @@ test('createQueue flush never throws and empties the queue', () => {
     const empty = createQueue({ send: () => { calls++; } });
     empty.flush(false);
     assert.equal(calls, 0);
+});
+
+test('beaconBlob is text/plain so cross-origin beacons need no preflight', async () => {
+    const blob = beaconBlob('{"a":1}');
+    assert.match(blob.type, /^text\/plain/);
+    assert.equal(await blob.text(), '{"a":1}');
 });
