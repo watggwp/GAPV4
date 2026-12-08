@@ -56,16 +56,26 @@ test('labelOf trims and caps at 60', () => {
     assert.equal(labelOf(el({ attrs: { 'data-log': 'save-plot', 'aria-label': 'x' }, text: 'บันทึก' })), 'save-plot');
     assert.equal(labelOf(el({ attrs: { 'aria-label': 'ปิด' }, text: 'x' })), 'ปิด');
     assert.equal(labelOf(el({ attrs: { title: 'แก้ไข' } })), 'แก้ไข');
-
-    const long = labelOf(el({ text: `  ชื่อ\n\n${'ก'.repeat(200)}  ` }));
-    assert.equal(long.length, 60);
-    assert.ok(!long.includes('\n'));
-    assert.ok(long.startsWith('ชื่อ ก'));
-
-    assert.equal(labelOf(el({ img: { getAttribute: () => 'logo' } })), 'logo');
+    assert.equal(labelOf(el({ attrs: { 'data-log': 'x'.repeat(100) } })).length, 60);
+    assert.equal(labelOf(el({ text: '  บันทึก\n\n ข้อมูล  ' })), 'บันทึก ข้อมูล');
     assert.equal(labelOf(el({ tag: 'A' })), 'a');
     assert.doesNotThrow(() => labelOf(el({ text: 'ok', value: 'throws' })));
     assert.doesNotThrow(() => labelOf(el({ tag: 'INPUT', value: 'throws' })));
+});
+
+test('labelOf keeps personal text out', () => {
+    // a whole card (long text) is recorded by its kind, not its content
+    assert.equal(labelOf(el({ text: `โรงเรือน 1 นายสมชาย ใจดี โทร 0812345678 ${'ก'.repeat(20)}` })), 'button');
+    // picking a person in a search list never stores their name
+    assert.equal(labelOf(el({ tag: 'LI', attrs: { role: 'option' }, text: 'นายสมชาย ใจดี' })), 'option');
+    assert.equal(labelOf(el({ tag: 'SELECT', text: 'สมชาย สมหญิง' })), 'select');
+    assert.equal(labelOf(el({ tag: 'INPUT', attrs: { type: 'checkbox' }, text: 'x' })), 'input');
+    // an avatar's alt (often the user's name) is not used
+    assert.equal(labelOf(el({ img: { getAttribute: () => 'นายสมชาย' } })), 'button');
+    // short command text is still kept
+    assert.equal(labelOf(el({ tag: 'LI', attrs: { role: 'menuitem' }, text: 'ลบ' })), 'ลบ');
+    assert.equal(labelOf(el({ tag: 'DIV', attrs: { role: 'tab' }, text: 'เกษตรกร' })), 'เกษตรกร');
+    assert.equal(labelOf(el({ tag: 'A', text: 'รายงาน' })), 'รายงาน');
 });
 
 test('createQueue drops repeats within 1 s', () => {

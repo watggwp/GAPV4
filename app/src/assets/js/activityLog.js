@@ -35,16 +35,30 @@ function clean(text) {
     return typeof text === 'string' ? text.replace(/\s+/g, ' ').trim().slice(0, LABEL_MAX) : '';
 }
 
+// Visible text is used only on command-like elements and only when short: a long text is a card
+// or a row (names, phone numbers), and options/selects are what the user picked (e.g. a farmer).
+const TEXT_ROLES = new Set(['button', 'tab', 'switch', 'menuitem']);
+const TEXT_TAGS = new Set(['button', 'a', 'summary']);
+const TEXT_MAX = 30;
+
+function kindOf(el) {
+    return clean(el.getAttribute('role')) || String(el.tagName || '').toLowerCase();
+}
+
 export function labelOf(el) {
     for (const name of ['data-log', 'aria-label', 'title']) {
         const value = clean(el.getAttribute(name));
         if (value) return value;
     }
-    const text = clean(typeof el.innerText === 'string' ? el.innerText : el.textContent);
-    if (text) return text;
-    const img = el.querySelector && el.querySelector('img[alt]');
-    const alt = img ? clean(img.getAttribute('alt')) : '';
-    return alt || String(el.tagName || '').toLowerCase();
+    const role = clean(el.getAttribute('role'));
+    const tag = String(el.tagName || '').toLowerCase();
+    const textAllowed = role ? TEXT_ROLES.has(role) : TEXT_TAGS.has(tag)
+        || (tag === 'input' && ['submit', 'button'].includes(el.getAttribute('type')));
+    if (textAllowed) {
+        const text = clean(typeof el.innerText === 'string' ? el.innerText : el.textContent);
+        if (text && text.length <= TEXT_MAX) return text;
+    }
+    return kindOf(el);
 }
 
 export function createQueue({ send, now = Date.now, flushSize = 20 }) {
