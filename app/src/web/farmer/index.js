@@ -2,6 +2,8 @@ import ReactDOM  from "react-dom/client";
 import Router from "./router";
 import ThemeProviderApp from "../../ThemeProvider";
 import SockectIO from "../../SocketIO";
+import env from "../../env";
+import { startActivityLog } from "../../assets/js/activityLog";
 
 
 // const socket = new WebSocket();
@@ -16,6 +18,8 @@ import SockectIO from "../../SocketIO";
 //     }
 //     ReactDOM.createRoot(document.getElementById('farmer')).render(<MainFarmer socket={socket} Path={Path} idLiff={id[Path]}/>)
 // })
+
+startActivityLog('farmer', { host: `${env.domain}${env.subpath_server}`, basename: env.subpath_server })
 
 ReactDOM.createRoot(document.getElementById('farmer')).render(
     <ThemeProviderApp>

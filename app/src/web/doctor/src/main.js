@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import liff from "@line/liff";
 import { clientMo } from "../../../assets/js/moduleClient";
+import env from "../../../env";
+import { startActivityLog } from "../../../assets/js/activityLog";
 import { initLiff } from "../../../assets/js/module";
 import { loadLastRole } from "./lastRole";
 
@@ -35,6 +37,7 @@ const MainDoctor = ({ socket }) => {
     const [Body, setBody] = useState()
 
     useEffect(() => {
+        startActivityLog('doctor', { host: `${env.domain}${env.subpath_server}`, basename: env.subpath_server })
         FetchCheck()
     }, [])
 

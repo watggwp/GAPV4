@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {clientMo}  from "../../../assets/js/moduleClient";
+import env from "../../../env";
+import { startActivityLog } from "../../../assets/js/activityLog";
 import Login from "./Login";
 import Admin from "./Admin";
 
@@ -11,6 +13,7 @@ const MainAdmin = ({socket}) => {
     // const [Responsive , setRespon] = useState("")
 
     useEffect(()=>{
+        startActivityLog('admin', { host: `${env.domain}${env.subpath_server}`, basename: env.subpath_server })
         // CheckSize()
         // window.addEventListener("resize" , CheckSize)
         clientMo.post('/api/admin/check').then((context)=>{
