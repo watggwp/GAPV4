@@ -42,12 +42,17 @@ function sanitizeEvents(body, now = Date.now()) {
     return out;
 }
 
-function createActionCache(query) {
-    const ids = new Map();
+// Cached ids expire after 6 h (shorter than a day), so a cached action always has a recent
+// log row and the nightly orphan purge cannot delete an id this process still hands out.
+const CACHE_TTL_MS = 6 * 3600000;
+
+function createActionCache(query, now = Date.now) {
+    const ids = new Map(); // key -> { id, at }
     return {
         async getActionId(kind, page, label) {
             const key = `${kind}\t${page}\t${label}`;
-            if (ids.has(key)) return ids.get(key);
+            const hit = ids.get(key);
+            if (hit && now() - hit.at < CACHE_TTL_MS) return hit.id;
             // LAST_INSERT_ID(id) makes insertId the existing row's id when another request inserted it first.
             const result = await query(
                 `INSERT INTO activity_action (kind, page, label) VALUES (?, ?, ?)
@@ -55,7 +60,7 @@ function createActionCache(query) {
                 [kind, page, label]
             );
             if (ids.size >= CACHE_LIMIT) ids.clear();
-            ids.set(key, result.insertId);
+            ids.set(key, { id: result.insertId, at: now() });
             return result.insertId;
         },
     };
@@ -86,6 +91,14 @@ async function purgeOld(query, days = 90, chunk = 5000) {
     }
 }
 
+// Actions (page/label text) that no remaining log row uses, so labels do not outlive the 90 days.
+async function purgeOrphanActions(query) {
+    const result = await query(
+        'DELETE a FROM activity_action a LEFT JOIN activity_log l ON l.action_id = a.id WHERE l.id IS NULL'
+    );
+    return result.affectedRows;
+}
+
 // One user's events, newest first, TIMELINE_PAGE rows per page.
 function queryTimeline(query, { user_type, user_id, st, et, page = 0 }) {
     return query(
@@ -108,4 +121,5 @@ module.exports = {
     createActionCache,
     saveEvents,
     purgeOld,
+    purgeOrphanActions,
 };

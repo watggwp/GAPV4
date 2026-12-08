@@ -11,6 +11,7 @@ const {
     saveEvents,
     purgeOld,
     queryTimeline,
+    purgeOrphanActions,
 } = require('../../server/core/activityLog');
 
 // Records every query and answers with the scripted results in order.
@@ -70,6 +71,19 @@ test('sanitizeEvents caps, trims and clamps', () => {
     assert.deepEqual(sanitizeEvents(undefined, now), []);
 });
 
+test('getActionId forgets cached ids after 6 hours', async () => {
+    let clock = 0;
+    const query = fakeQuery([{ insertId: 42 }, { insertId: 43 }]);
+    const cache = createActionCache(query, () => clock);
+    assert.equal(await cache.getActionId(2, '/a', 'save'), 42);
+    clock = 6 * 3600000 - 1;
+    assert.equal(await cache.getActionId(2, '/a', 'save'), 42);
+    assert.equal(query.calls.length, 1);
+    clock = 6 * 3600000;
+    assert.equal(await cache.getActionId(2, '/a', 'save'), 43);
+    assert.equal(query.calls.length, 2);
+});
+
 test('getActionId reuses id on duplicate', async () => {
     const query = fakeQuery([{ insertId: 42 }]);
     const cache = createActionCache(query);
@@ -119,4 +133,10 @@ test('queryTimeline pages by 200', async () => {
 
     await queryTimeline(query, { user_type: 3, user_id: 1, st, et });
     assert.deepEqual(query.calls[1][1].slice(-2), [200, 0]);
+});
+
+test('purgeOrphanActions deletes actions no log row uses', async () => {
+    const query = fakeQuery([{ affectedRows: 7 }]);
+    assert.equal(await purgeOrphanActions(query), 7);
+    assert.match(query.calls[0][0], /DELETE a FROM activity_action a LEFT JOIN activity_log l ON l\.action_id = a\.id WHERE l\.id IS NULL/);
 });

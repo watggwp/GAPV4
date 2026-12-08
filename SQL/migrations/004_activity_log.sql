@@ -21,5 +21,6 @@ CREATE TABLE IF NOT EXISTS `activity_log` (
   `ts` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_user_ts` (`user_type`, `user_id`, `ts`),
-  KEY `idx_ts` (`ts`)
+  KEY `idx_ts` (`ts`),
+  KEY `idx_action` (`action_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
