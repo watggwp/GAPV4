@@ -117,6 +117,9 @@ list.forEach((item) =>
                             prevent.classList.remove('empty');
                             e.target[x].value = ''
                         }
+                    } else if(context === "too_many_attempts") {
+                        ErrorLogin.current.innerHTML = "ใส่รหัสผ่านผิดหลายครั้งเกินไป กรุณารอ 15 นาทีแล้วลองใหม่"
+                        ErrorLogin.current.setAttribute("show" , "")
                     } else if(context.indexOf("wait") >= 0) {
                         let id = context.split(':')
                         setFormPro(<FormPersonal id_doctor={id[1]} Ref={Personal} setPopup={setFormPro} Err={ErrorLogin}
@@ -313,6 +316,10 @@ const handleStationChange = (event) => {
                 } else if(result === "password") {
                     pw.setAttribute('err' , "")
                     pw.setAttribute('placeholder' , "รหัสผ่านไม่ถูกต้อง")
+                    pw.value = ""
+                } else if(result === "too_many_attempts") {
+                    pw.setAttribute('err' , "")
+                    pw.setAttribute('placeholder' , "ผิดหลายครั้งเกินไป รอ 15 นาที")
                     pw.value = ""
                 } else if (result === "account") {
                     Err.current.innerHTML = "บัญชีถูกระงับ กรุณาติดต่อผู้ดูแลระบบ"

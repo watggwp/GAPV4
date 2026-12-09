@@ -28,6 +28,7 @@ const authorizer = require('./middleware/authorizer');
 const stripPasswords = require('./middleware/stripPasswords');
 const doctorScope = require('./middleware/doctorScope');
 const { requireRole, internalOnly } = require('./middleware/accessGuard');
+const { loginRateLimit } = require('./middleware/loginRateLimit');
 
 const apiAdmin = require('./apiAdmin');
 const apiDoctor = require('./apiDoctor');
@@ -327,6 +328,25 @@ module.exports = function appConfig(username, password, hostServer) {
 
     // router api url
     if (mode === process.env.BUILD || mode === "router") router(app)
+    // จำกัดการเดารหัสผ่าน (นับเฉพาะรหัสผิด, ต้องอยู่หลัง body parser และ upload.any())
+    // route เหล่านี้ใช้ค่าจาก session ก่อนเสมอ จึงนับเฉพาะ request ที่ยังไม่มี session login
+    app.use("/api/admin/auth", loginRateLimit({
+        role: "admin",
+        isPasswordAttempt: (req) => !req.session.user_username && Boolean(req.body?.password),
+        isFailure: (body) => !["1", "account_disabled", "account_deleted"].includes(body)
+    }))
+    app.use("/api/doctor/auth", loginRateLimit({
+        role: "doctor",
+        isPasswordAttempt: (req) => !req.session.user_doctor && Boolean(req.body?.password),
+        isFailure: (body) => !(body === "pass" || body === "account" || body.startsWith("wait:"))
+    }))
+    // กรอกข้อมูลส่วนตัวครั้งแรก ต้องใส่รหัสผ่านทุกครั้ง ("password" = รหัสผิด)
+    app.use("/api/doctor/savePersonal", loginRateLimit({
+        role: "doctor",
+        isPasswordAttempt: (req) => Boolean(req.body?.password),
+        isFailure: (body) => !["pass", "account", "error"].includes(body)
+    }))
+
     apiAdmin(app, db, Pool, apifunc, dbpackage, listDB, hostServer, io)
     apiDoctor(app, db, Pool, apifunc, dbpackage, listDB, hostServer, io)
     apiFarmer(app, db, Pool, dbpackage, listDB, io)
