@@ -11,7 +11,7 @@
 ### 1. Frontend (ฝั่งหน้าเว็บแอปพลิเคชัน)
 * **Core Framework:** React.js (v18.2) 
 * **Routing:** React Router (v7)
-* **Styling & UI Components:** SCSS / Sass, Material-UI (MUI v7), Bootstrap 5, และ Tailwind CSS
+* **Styling & UI Components:** SCSS / Sass, Material-UI (MUI v7) และ Bootstrap 5
 * **Maps & Location:** Google Maps API (`@react-google-maps/api`) และ Leaflet
 * **Charts & Data Visualization:** Chart.js (`react-chartjs-2`) และ Recharts
 * **Bundler:** Webpack 5 (ตั้งค่า Custom Config เอง)
@@ -65,7 +65,9 @@
 * **`services/`** — เก็บโปรเจกต์ย่อยอื่นๆ เช่น โปรเจกต์ `gap-device-dashboard` สำหรับทำหน้าจอ Monitor ตัวฮาร์ดแวร์แยกต่างหาก
 
 ### ฐานข้อมูล (Database Management)
-* **`SQL/`** — เก็บสคริปต์ Database Schema, ข้อมูลจำลอง หรือไฟล์ Backup ฐานข้อมูล (เช่น `gapv3_data.sql`)
+* **`SQL/migrations/`** — โครงสร้างฐานข้อมูล รันด้วย `npm run migrate` (ดู `SQL/migrations/README.md`)
+* **`SQL/diagram/`** — แผนผัง ER (draw.io) สร้างด้วย `scripts/gen_er_drawio.py`
+* **`SQL/archive/`** — ไฟล์ SQL เก่าที่ไม่ได้ใช้แล้ว เก็บไว้ดูเท่านั้น
 
 ### การตั้งค่า, ระบบ Build และการทำงานเบื้องหลัง (DevOps & Build Tools)
 * **`scripts/`** — โค้ดคำสั่งต่างๆ เมื่อเรารัน Node script เช่น การ Build React แยกออกเป็น admin/doctor/farmer
