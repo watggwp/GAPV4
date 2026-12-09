@@ -232,7 +232,7 @@ gapv4 --profile tools up -d phpmyadmin   # phpMyAdmin (ปิดด้วย: ga
       2. `git pull`
       3. `npm install` (มีแพ็กเกจใหม่ เช่น `bcryptjs`, `mqtt` ถ้าไม่ติดตั้ง backend จะเปิดไม่ขึ้น: `Cannot find module`)
       4. `npm run migrate` (ปรับโครงสร้างฐานข้อมูล ดูสถานะด้วย `npm run migrate:status`)
-      5. build frontend ใหม่ ถ้ามีการแก้หน้าเว็บ แล้ว `npm run server-restart`
+      5. ถ้ามีการแก้หน้าเว็บ `npm run build` (ได้โฟลเดอร์ `build/`) แล้ว `npm run server-restart`
       6. เช็ก `/api/heartbeat` และ `/api/heartbeat/mqtt` ว่าตอบ `200`
 
    - ย้ายการรับข้อมูลเซนเซอร์จาก Python มาที่ backend (ทำครั้งเดียว)
