@@ -495,6 +495,16 @@ REACT_APP_UID_USER_TEST=
 * **`REACT_APP_UID_USER_TEST`** : ใส่ LINE UID ของเกษตรกร เพื่อจำลองการล็อกอิน (ใช้ทดสอบตอน Dev แบบรันบน Local โดยไม่ต้องเปิดผ่านไลน์)
 * **`GENERATE_SOURCEMAP`** : ถ้าตั้งเป็น `false` จะไม่สร้างไฟล์ sourcemap ตอน build React **ควรตั้ง `false` ตอน build production** ไม่งั้นใครก็เปิดดูโค้ด React ต้นฉบับได้จาก DevTools
 
+### บันทึกการใช้งาน (Activity log)
+บันทึกการเปิดหน้าและการคลิกของ user ทั้ง 3 เว็บ (admin, หมอ, เกษตรกร) ให้ admin ย้อนดูได้เป็นรายคน (รายละเอียดการออกแบบ: `docs/superpowers/specs/2026-12-08-activity-log-design.md`)
+* **ดูได้ที่ :** หน้ารายงานการเข้าใช้งานของ admin > เลือก user > ไทม์ไลน์ (`POST /api/admin/activity/get`)
+* **การเก็บ :** หน้าเว็บส่งเป็นชุดมาที่ `POST /api/activity` (ต้องมี session login) ถ้าส่งไม่สำเร็จ แอปยังทำงานต่อปกติ
+* **ข้อมูลส่วนตัว :** ไม่เก็บค่าที่พิมพ์ในช่องกรอก รหัสผ่าน ชื่อ หรือเบอร์โทร เก็บแค่ path (ตัวเลขแทนด้วย `:id`) และชื่อปุ่ม
+* **อายุข้อมูล :** เก็บ 90 วัน cron ลบข้อมูลเก่าทุกคืน (`server/core/corn.js`)
+* **ฐานข้อมูล :** ตาราง `activity_log` และ `activity_action` สร้างด้วย migration `SQL/migrations/004_activity_log.sql` (`npm run migrate`)
+  ถอยกลับด้วย `SQL/rollback/004_activity_log.down.sql` (ไฟล์ถอยกลับห้ามอยู่ใน `SQL/migrations` ไม่งั้นจะถูกรันเป็น migration)
+* **ทดสอบ :** `node --test test/activity/client.test.js test/activity/route.test.js test/activity/server.test.js`
+
 ### ความปลอดภัย (Security)
 #### การ login
 * **แอดมิน / หมอ (username + password)** : รหัสผ่านเก็บเป็น bcrypt (`bcryptjs`, `server/core/accountAuth.js`) รหัสผ่านเก่าแบบ SHA-256 ยัง login ได้และจะถูกแปลงเป็น bcrypt อัตโนมัติเมื่อ login สำเร็จ ห้ามเปลี่ยนกลับเป็น SHA-256
