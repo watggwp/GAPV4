@@ -243,6 +243,15 @@
 * **`TTN_SENSOR_USERNAME`** : Username ในการต่อ MQTT ของ TTN
 * **`TTN_SENSOR_PASSWORD`** : Password (หรือ API Key) สำหรับต่อ MQTT ของ TTN
 * **`TTN_SENSOR_TOPIC`** : Topic MQTT ที่ใช้ Subscribe อ่านค่าเซ็นเซอร์ที่ส่งเข้ามา (Uplink)
+* **`TTN_SENSOR_PORT`** : Port ของ MQTT Broker (ไม่บังคับ ค่าเริ่มต้น `1883`)
+* **`MQTT_ENABLED`** : `true` = ให้เว็บรับข้อมูลเซนเซอร์จาก TTN เอง (`server/mqtt/mqttBridge.js`) แทนสคริปต์ Python เปิดแค่ production ตัวเดียว ไม่งั้นข้อมูลจะเข้าหลายฐานข้อมูล
+* **`MQTT_STALE_MINUTES`** : ถ้าไม่มีข้อมูลเซนเซอร์เข้า API สำเร็จนานเกินกี่นาที ให้ `/api/heartbeat/mqtt` ถือว่ามีปัญหา (ค่าเริ่มต้น `30`)
+
+#### Heartbeat (สำหรับ UptimeRobot)
+ตอบ `200` = ปกติ, `503` = มีปัญหา
+* `/api/heartbeat` : API และฐานข้อมูล (`SELECT 1`)
+* `/api/heartbeat/mqtt` : ต่อ TTN อยู่ และมีข้อมูลเข้าภายใน `MQTT_STALE_MINUTES` (`status` = `ok` / `stale` / `disconnected` / `disabled`)
+* `/admin`, `/doctor`, `/farmer/signup` : หน้าเว็บแต่ละส่วน
 
 #### การป้องกัน API ภายใน
 * **`INTERNAL_API_KEY`** (ไม่บังคับ) : key สำหรับ API ที่ระบบภายในเรียก (`/api/sensor/weather-*` แบบ POST, `/api/add/device`, `/api/delete/device`, `/api/line/notify/*`) ส่งมาใน header `x-internal-api-key` ถ้าไม่ได้ส่ง key ระบบจะยอมรับเฉพาะ request ที่มาจากเครื่องเดียวกัน (localhost) และไม่ผ่าน proxy หรือ ngrok

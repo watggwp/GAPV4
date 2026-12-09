@@ -1,3 +1,4 @@
+const { getMqttStatus } = require('./mqtt/mqttBridge');
 const router = require('./routerApi');
 
 const dbpackage = require('./dbConfig');
@@ -341,9 +342,25 @@ module.exports = function appConfig(username, password, hostServer) {
     apiPests(app, Pool)
 
     apiAddDevice(app, Pool)
-    // ต้องอยู่ก่อน catch-all "*" ไม่งั้นไม่เคยถูกเรียก
-    app.get("/api/heartbeat", (req, res) => {
-        res.status(200).json({ status: "ok" })
+
+    // heartbeat สำหรับ UptimeRobot (ต้องอยู่ก่อน catch-all "*")
+    // 200 = ใช้งานได้, 503 = มีปัญหา
+    app.get("/api/heartbeat", async (req, res) => {
+        try {
+            await Promise.race([
+                Pool.executeQuery("SELECT 1"),
+                new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))
+            ])
+            return res.status(200).json({ status: "ok", db: "ok" })
+        } catch (err) {
+            console.error("heartbeat: DB ไม่ตอบ", err.message)
+            return res.status(503).json({ status: "error", db: "unreachable" })
+        }
+    });
+
+    app.get("/api/heartbeat/mqtt", (req, res) => {
+        const status = getMqttStatus()
+        return res.status(status.healthy ? 200 : 503).json(status)
     });
 
     // page error 404
