@@ -203,6 +203,13 @@
 ---
 
 ### Environment Variables (`.env`)
+มีไฟล์ตัวอย่าง **`.env.example`** ที่ root มีตัวแปรครบทุกตัวพร้อมคำอธิบาย คัดลอกเป็น `.env` แล้วแก้ค่าใน `<...>` ได้เลย:
+```powershell
+Copy-Item .env.example .env      # Windows PowerShell
+cp .env.example .env             # Linux / Git Bash
+```
+เมื่อเพิ่มตัวแปรใหม่ในโค้ด ให้เพิ่มใน `.env.example` และในหัวข้อนี้ด้วย (ห้ามใส่ค่าจริงใน `.env.example`)
+
 เอกสารส่วนนี้อธิบายถึงตัวแปร Environment Variables ในไฟล์ `.env` ที่จำเป็นสำหรับการรันระบบ
 
 #### การตั้งค่า Database (Database Configuration)
@@ -257,6 +264,7 @@
 * **`TTN_API_KEY`** : API Key สำหรับเชื่อมต่อดึงข้อมูลจาก TTN
 * **`TTN_APP_ID`** : Application ID บนแพลตฟอร์ม TTN
 * **`TTN_ENDPOINT`** : URL Endpoint ของระบบ TTN
+* **`TTN2_API_KEY`**, **`TTN2_APP_ID`**, **`TTN2_ENDPOINT`** : เหมือน 3 ตัวบน แต่ใช้กับปั๊ม `rmutt-pump-gap` ที่อยู่อีก TTN application (ปั๊มอื่นใช้ `TTN_*`)
 * **`TTN_SENSOR_BROKER`** : MQTT Broker Address ของ TTN
 * **`TTN_SENSOR_USERNAME`** : Username ในการต่อ MQTT ของ TTN
 * **`TTN_SENSOR_PASSWORD`** : Password (หรือ API Key) สำหรับต่อ MQTT ของ TTN
