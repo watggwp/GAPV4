@@ -203,12 +203,201 @@
 ---
 
 ### Environment Variables (`.env`)
-มีไฟล์ตัวอย่าง **`.env.example`** ที่ root มีตัวแปรครบทุกตัวพร้อมคำอธิบาย คัดลอกเป็น `.env` แล้วแก้ค่าใน `<...>` ได้เลย:
-```powershell
-Copy-Item .env.example .env      # Windows PowerShell
-cp .env.example .env             # Linux / Git Bash
+**ตั้งค่าครั้งแรก:** กดปุ่ม copy มุมขวาบนของกล่องด้านล่าง (บน GitHub) แล้ววางเป็นไฟล์ `.env` ที่ root ของโปรเจกต์ จากนั้นแก้ค่าใน `<...>` เป็นค่าจริง
+(เนื้อหาเดียวกับไฟล์ `.env.example` ใช้ `Copy-Item .env.example .env` แทนก็ได้)
+
+<details>
+<summary><b>เทมเพลต .env (กดเพื่อเปิด)</b></summary>
+
+```env
+# =====================================================================
+#  ตัวอย่างไฟล์ .env ของ GAPV4
+#  วิธีใช้: คัดลอกไฟล์นี้เป็น .env แล้วแก้ค่าในเครื่องหมาย <...> ให้เป็นค่าจริง
+#     Windows (PowerShell):  Copy-Item .env.example .env
+#     Linux / Git Bash:      cp .env.example .env
+#  ห้าม commit ไฟล์ .env (มีรหัสผ่านและ token จริง) ไฟล์นี้ (.env.example) ห้ามใส่ค่าจริง
+#  คำอธิบายเต็มของแต่ละตัวแปรอยู่ใน README.md หัวข้อ "Environment Variables"
+#  [บังคับ] = ต้องตั้ง   [ไม่บังคับ] = เว้นว่างได้ ระบบใช้ค่าเริ่มต้น
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+#  โหมดการรัน
+# ---------------------------------------------------------------------
+# [บังคับ] ชื่อโหมด production ต้องตรงกับ argument ใน "npm run server" (-- deploy)
+BUILD=deploy
+
+
+# ---------------------------------------------------------------------
+#  ฐานข้อมูล (MySQL / MariaDB)
+# ---------------------------------------------------------------------
+# [บังคับ] host ของฐานข้อมูล
+HOST_DB=localhost
+# [ไม่บังคับ] port ของฐานข้อมูล (ค่าเริ่มต้น 3306) ชื่อตัวแปรคือ PORT ไม่ใช่ port ของเว็บ
+# PORT=3306
+
+# ฐานข้อมูลตอนรันโหมด dev (npm run server-dev)
+DATABASE_DEV=<ชื่อฐานข้อมูล dev>
+USER_DBDEV=<user ฐานข้อมูล dev>
+PASSWORD_DBDEV=<รหัสผ่านฐานข้อมูล dev>
+
+# ฐานข้อมูลตอนรันโหมด deploy (npm run server / server-node)
+# ใส่ user/รหัสผ่านตรงนี้ หรือส่งตอนสั่งรัน: npm run server <user> <password>
+DATABASE_SER=<ชื่อฐานข้อมูล production>
+USER_DB=<user ฐานข้อมูล production>
+PASSWORD_DB=<รหัสผ่านฐานข้อมูล production>
+
+
+# ---------------------------------------------------------------------
+#  Session และความปลอดภัย
+# ---------------------------------------------------------------------
+# [บังคับ] ค่าสุ่มยาวอย่างน้อย 32 ตัว dev กับ production ต้องใช้คนละค่า สร้างด้วย:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+# เปลี่ยนค่าแล้ว ผู้ใช้ทุกคนต้อง login ใหม่ และรูปในข้อความ LINE เก่าจะเปิดไม่ได้
+KEY_SESSION=<ค่าสุ่ม 64 ตัว>
+# [บังคับ] ชื่อ cookie ที่เก็บ session
+cookie=gap_session
+# [ไม่บังคับ] ชั่วโมงที่ session อยู่ได้เมื่อไม่ใช้งาน (ค่าเริ่มต้น 168 = 7 วัน)
+SESSION_TTL_HOURS=
+# [ไม่บังคับ] key เซ็นลิงก์รูปที่ส่งใน LINE (ว่าง = ใช้ KEY_SESSION)
+IMAGE_URL_SECRET=
+# [ไม่บังคับ] key ให้ระบบภายในเรียก API (ส่งใน header x-internal-api-key)
+#   ว่าง = รับเฉพาะ request จากเครื่องเดียวกัน
+INTERNAL_API_KEY=
+
+# จำกัดการเดารหัสผ่านหน้า login [ไม่บังคับ ทั้ง 3 ตัว]
+# ผิดได้กี่ครั้งต่อ IP (ค่าเริ่มต้น 5)
+LOGIN_LIMIT_PER_IP=
+# ผิดได้กี่ครั้งต่อบัญชี จากทุก IP รวมกัน (ค่าเริ่มต้น 10)
+LOGIN_LIMIT_PER_USER=
+# ช่วงเวลาที่นับ และระยะเวลาที่บล็อก เป็นนาที (ค่าเริ่มต้น 15)
+LOGIN_LIMIT_WINDOW_MINUTES=
+
+
+# ---------------------------------------------------------------------
+#  URL และ port ของระบบ
+# ---------------------------------------------------------------------
+# [บังคับ] URL สาธารณะของ backend (ใช้สร้างลิงก์ในข้อความ LINE) ไม่ต้องมี / ท้าย
+URL_SERVER=https://api.gapv4.online
+# [ไม่บังคับ] URL หน้าเว็บหมอ ใช้ในลิงก์แจ้งเตือนหมอ (ว่าง = https://doctor.gapv4.online)
+URL_DOCTOR=https://doctor.gapv4.online
+
+# port ของ backend (Express)
+REACT_APP_API_PORT=3001
+# port ของหน้าเว็บตอนรันแบบ dev (npm run server-admin / doctor / farmer)
+ADMIN_PORT=3002
+DOCTOR_PORT=3003
+FARMER_PORT=3004
+# host ของ dev server หน้าเว็บ
+HOST=localhost
+
+# domain ที่อนุญาตให้เรียก API (CORS) ไม่ต้องมี https://
+REACT_APP_API_LOCAL=api.gapv4.online
+REACT_APP_API_PUBLIC=api.gapv4.online
+
+# URL ของ API ที่หน้าเว็บเรียก (ถูกฝังลงหน้าเว็บตอน build) ใส่แค่บรรทัดละตัว ห้ามซ้ำ
+# ตอนรันแบบ dev
+REACT_APP_API_DEV=http://localhost:3001
+# ตอน build production
+REACT_APP_API_PROD=https://api.gapv4.online
+
+# [บังคับ] Google Maps API key
+REACT_APP_KEY_MAP=<Google Maps API key>
+
+# ตอน build production ควรเป็น false ไม่งั้นใครก็อ่านโค้ด React ต้นฉบับได้
+GENERATE_SOURCEMAP=false
+
+
+# ---------------------------------------------------------------------
+#  LINE Official Account (Messaging API)
+# ---------------------------------------------------------------------
+# [บังคับ] จาก LINE Developers > channel ของ Messaging API
+channelAccessToken=<Channel access token>
+channelSecret=<Channel secret>
+
+# Rich menu ID
+# ตอนเริ่มต้น (ยังไม่สมัคร)
+RICH_SIGN=<richmenu-xxxxxxxx>
+# หลังเกษตรกรสมัครสำเร็จ / มีบัญชีแล้ว
+RICH_HOUSE=<richmenu-xxxxxxxx>
+
+# [ไม่บังคับ] LINE userId ของผู้ดูแลที่จะได้รับข้อความ error (ว่าง = เขียนลง log อย่างเดียว)
+ADMIN_REPORT_UID=
+
+
+# ---------------------------------------------------------------------
+#  LINE LIFF ID (จาก LINE Developers > LINE Login channel > LIFF)
+#  Endpoint URL ของ LIFF แต่ละตัวต้องตั้งให้ตรงกับหน้าที่เขียนไว้
+# ---------------------------------------------------------------------
+# สมัครเกษตรกร        endpoint: <โดเมน>/farmer/signup
+REACT_APP_LINE_SIGNUP=<LIFF ID>
+# โรงเรือน             endpoint: <โดเมน>/farmer/house
+REACT_APP_LINE_HOUSE=<LIFF ID>
+# รายการโรงเรือน       endpoint: <โดเมน>/farmer/houses
+REACT_APP_LINE_HOUSELIST=<LIFF ID>
+# แบบบันทึก            endpoint: <โดเมน>/farmer/form
+REACT_APP_LINE_FORM=<LIFF ID>
+# ใบ GAP               endpoint: <โดเมน>/farmer/gap
+REACT_APP_LINE_GAP=<LIFF ID>
+# สถานีตรวจอากาศ        endpoint: <โดเมน>/farmer/weather-station
+REACT_APP_WEATHER_STATION=<LIFF ID>
+# หมอผูกบัญชี LINE      endpoint: <โดเมน>/doctor
+REACT_APP_LIFF_DOCTOR=<LIFF ID>
+# [ไม่บังคับ] หน้าการแจ้งเตือนเกษตรกร (ว่าง = ใช้ REACT_APP_LINE_HOUSELIST)
+REACT_APP_LINE_NOTIFICATIONS=
+
+# [ไม่บังคับ] LINE Login channel ID เพิ่มเติมที่ยอมรับ access token (คั่นด้วย ,)
+#   ปกติไม่ต้องตั้ง ระบบอ่านจากเลขหน้า LIFF ID ข้างบนให้เอง
+LINE_LOGIN_CHANNEL_ID=
+# [ไม่บังคับ] true = ยอมรับ LINE uid ที่ไม่ได้ยืนยันในโหมด deploy
+#   ใช้ชั่วคราวเท่านั้น ถ้าเปิดไว้ ใครก็ปลอมเป็นผู้ใช้คนอื่นได้
+ALLOW_UNVERIFIED_LIFF=
+
+
+# ---------------------------------------------------------------------
+#  เซนเซอร์ IoT (The Things Network)
+# ---------------------------------------------------------------------
+# สั่งปั๊มน้ำผ่าน TTN API: ปั๊ม mae-tho-pump, kae-noi-pump, nong-khiew-pump
+TTN_API_KEY=<TTN API key>
+TTN_APP_ID=<TTN application ID>
+TTN_ENDPOINT=<TTN endpoint URL>
+# ปั๊ม rmutt-pump-gap (อยู่ TTN application อีกตัว) ว่าง = สั่งปั๊มนี้ไม่ได้
+TTN2_API_KEY=
+TTN2_APP_ID=
+TTN2_ENDPOINT=
+
+# รับค่าเซนเซอร์ผ่าน MQTT
+# true = backend รับข้อมูลเอง (เปิดแค่ production ตัวเดียว และต้องปิด mqtt_to_api.py)
+MQTT_ENABLED=false
+TTN_SENSOR_BROKER=<เช่น au1.cloud.thethings.network>
+TTN_SENSOR_USERNAME=<TTN application ID@ttn>
+TTN_SENSOR_PASSWORD=<TTN API key>
+TTN_SENSOR_TOPIC=<เช่น v3/app-id@ttn/devices/+/up>
+# [ไม่บังคับ] port ของ MQTT broker (ค่าเริ่มต้น 1883)
+TTN_SENSOR_PORT=
+# [ไม่บังคับ] ไม่มีข้อมูลเข้าเกินกี่นาที ให้ /api/heartbeat/mqtt ตอบ 503 (ค่าเริ่มต้น 30)
+MQTT_STALE_MINUTES=
+
+
+# ---------------------------------------------------------------------
+#  การแจ้งเตือนและเครื่องมืออื่น
+# ---------------------------------------------------------------------
+# [ไม่บังคับ] Discord webhook สำหรับ sysmonitor/heartbeat.js
+WEBHOOK_NOTIFIER=
+
+# [ไม่บังคับ] ngrok (ใช้กับ npm run server-ngrok ตอนทดสอบ LIFF บนเครื่อง)
+# ถ้าใส่ NGROK_URL ไว้ backend จะเปิด ngrok เองตอนเริ่ม ระบบที่ใช้ Cloudflare Tunnel ให้เว้นว่าง
+NGROK_URL=
+NGROK_AUTHTOKEN=
+
+# [ไม่บังคับ] LINE uid ของเกษตรกรสำหรับทดสอบตอนรัน dev บนเครื่อง โดยไม่ต้องเปิดผ่านแอป LINE
+#   ใช้ได้เฉพาะโหมด dev โหมด deploy ไม่ยอมรับ
+REACT_APP_UID_USER_TEST=
 ```
-เมื่อเพิ่มตัวแปรใหม่ในโค้ด ให้เพิ่มใน `.env.example` และในหัวข้อนี้ด้วย (ห้ามใส่ค่าจริงใน `.env.example`)
+
+</details>
+
+เมื่อเพิ่มตัวแปรใหม่ในโค้ด ให้แก้ **ทั้ง** กล่องด้านบนนี้, ไฟล์ `.env.example` และรายการคำอธิบายด้านล่าง ให้ตรงกัน (ห้ามใส่ค่าจริง)
 
 เอกสารส่วนนี้อธิบายถึงตัวแปร Environment Variables ในไฟล์ `.env` ที่จำเป็นสำหรับการรันระบบ
 
