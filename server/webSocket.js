@@ -100,6 +100,10 @@ module.exports = function WebSocketServ (server , sessionMiddleware , origins , 
     // ห้องนับจำนวนแท็บที่หมอเปิดอยู่ (เดิมใช้ "username:password" เป็นชื่อห้อง)
     const onlineRoom = (username) => `doctor-online:${username}`
 
+    // end() ไม่มี callback จะโยน error ถ้าการเชื่อมต่อปิดไปแล้ว (เช่นต่อ DB ไม่ได้) จน backend crash
+    // ใส่ callback ไว้รับ error นั้นแทน ส่วนการเชื่อมต่อที่ยังเปิดอยู่ก็ยังปิดแบบปกติเหมือนเดิม
+    const ignoreCloseError = () => {}
+
     const UpdateTimeOnline = async (socket_io , username , password , status) => {
         return await new Promise((resole)=> {
             const clientID = socket_io.sockets.adapter.rooms.get(onlineRoom(username)) ?? new Set()
@@ -118,10 +122,10 @@ module.exports = function WebSocketServ (server , sessionMiddleware , origins , 
                         )
                     })
 
-                    db.end()
+                    db.end(ignoreCloseError)
                     resole(result.data.id_table_doctor)
                 }).catch((err)=>{
-                    db.end()
+                    db.end(ignoreCloseError)
                     resole("")
                 })
             } else resole("")
@@ -136,10 +140,10 @@ module.exports = function WebSocketServ (server , sessionMiddleware , origins , 
                 UPDATE acc_doctor SET time_online = '${new Date().getTime()}'
                 WHERE time_online = "online"
                 ` , (err)=>{
-                    dbCheck.end()
+                    dbCheck.end(ignoreCloseError)
                 }
             )
-        } else dbCheck.end()
+        } else dbCheck.end(ignoreCloseError)
     });
 
 
