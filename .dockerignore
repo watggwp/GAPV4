@@ -1,0 +1,23 @@
+# ไม่ส่งไฟล์เหล่านี้เข้า docker build
+# (.env ห้ามเข้า image: Dockerfile รับเป็น secret แทน)
+.env
+.env.*
+docker.env
+InitEnv/jsonEnv.json
+.git
+.github
+node_modules
+build
+deploy/builds
+backups
+logs/*
+!logs/errorfile.json
+services
+testcase
+test
+docs
+*.sql
+**/*.sql
+!SQL/migrations/*.sql
+*.md
+!README.md

@@ -1,0 +1,6 @@
+# ไฟล์ที่ใช้บน server Linux ต้องเป็น LF เสมอ (ถ้าเป็น CRLF bash จะอ่านเครื่องหมายขึ้นบรรทัดผิดแล้วสคริปต์พัง)
+*.sh text eol=lf
+deploy/*.yaml text eol=lf
+deploy/nginx.conf text eol=lf
+deploy/Dockerfile text eol=lf
+.github/workflows/*.yml text eol=lf

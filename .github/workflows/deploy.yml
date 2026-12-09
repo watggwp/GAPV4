@@ -1,0 +1,41 @@
+# Deploy ขึ้น server Ubuntu ผ่าน self-hosted runner
+# ใช้: GitHub > Actions > Deploy > Run workflow > เลือก branch และ target
+# - UAT deploy จาก branch ไหนก็ได้ (ไว้ลองงานก่อน merge)
+# - production (prod / both) deploy ได้จาก main เท่านั้น
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "deploy ไปที่ไหน"
+        type: choice
+        options: [uat, prod, both]
+        default: uat
+
+# deploy ได้ทีละครั้ง ครั้งถัดไปรอให้ครั้งก่อนเสร็จก่อน
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, gapv4]
+    timeout-minutes: 45
+    environment: ${{ inputs.target == 'uat' && 'uat' || 'production' }}
+    steps:
+      - name: production ต้องมาจาก main
+        if: inputs.target != 'uat' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::production deploy ได้จาก main เท่านั้น (ตอนนี้เลือก ${GITHUB_REF_NAME})"
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        env:
+          TARGET: ${{ inputs.target }}
+        run: bash deploy/deploy.sh "$TARGET"

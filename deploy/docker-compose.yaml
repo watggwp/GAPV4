@@ -1,0 +1,151 @@
+# GAPV4 บน server (Ubuntu)
+#
+#   ผู้ใช้ ─► Cloudflare ─► cloudflared ─► nginx ─┬─ /      ─► app-prod ─► db-prod
+#                                               └─ /uat/  ─► app-uat  ─► db-uat
+#
+# ไฟล์ค่าจริงอยู่นอก git ที่ ${GAPV4_HOME:-/opt/gapv4}/env/
+#   stack.env  ค่าของ compose: Cloudflare tunnel token, user/รหัสผ่านฐานข้อมูล
+#   prod.env   ค่าของแอป production (เทมเพลตใน README)
+#   uat.env    ค่าของแอป UAT
+#
+# ปกติไม่ต้องสั่งเอง ใช้ deploy/deploy.sh (GitHub Actions เรียกให้)
+# สั่งเอง: docker compose -p gapv4 --env-file /opt/gapv4/env/stack.env -f deploy/docker-compose.yaml <คำสั่ง>
+
+name: gapv4
+
+x-app: &app
+  restart: unless-stopped
+  networks: [web, db]
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/heartbeat').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 60s
+
+x-db: &db
+  image: mariadb:10.11
+  restart: unless-stopped
+  networks: [db]
+  command:
+    - --character-set-server=utf8mb4
+    - --collation-server=utf8mb4_general_ci
+    - --max-allowed-packet=64M
+  healthcheck:
+    test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+    start_period: 30s
+
+services:
+  # ---------------- production ----------------
+  app-prod:
+    <<: *app
+    image: gapv4-app:prod
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args: { STAGE: prod }
+      secrets: [appenv-prod]
+    env_file: ${GAPV4_HOME:-/opt/gapv4}/env/prod.env
+    environment:
+      # ค่าที่ compose กำหนดเอง ทับค่าใน prod.env
+      HOST_DB_CONTAINER: db-prod
+      DATABASE_SER: ${PROD_DB_NAME}
+      USER_DB: ${PROD_DB_USER}
+      PASSWORD_DB: ${PROD_DB_PASSWORD}
+      REACT_APP_API_PORT: "8080"
+    volumes:
+      - prod-uploads:/app/app/src/assets/img/doctor/report
+    depends_on:
+      db-prod: { condition: service_healthy }
+
+  db-prod:
+    <<: *db
+    environment:
+      MARIADB_DATABASE: ${PROD_DB_NAME}
+      MARIADB_USER: ${PROD_DB_USER}
+      MARIADB_PASSWORD: ${PROD_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${PROD_DB_ROOT_PASSWORD}
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - prod-db:/var/lib/mysql
+
+  # ---------------- UAT (https://gapv4.online/uat) ----------------
+  app-uat:
+    <<: *app
+    image: gapv4-app:uat
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args: { STAGE: uat }
+      secrets: [appenv-uat]
+    env_file: ${GAPV4_HOME:-/opt/gapv4}/env/uat.env
+    environment:
+      HOST_DB_CONTAINER: db-uat
+      DATABASE_SER: ${UAT_DB_NAME}
+      USER_DB: ${UAT_DB_USER}
+      PASSWORD_DB: ${UAT_DB_PASSWORD}
+      REACT_APP_API_PORT: "8080"
+      # redirect ของ backend ต้องเติม /uat นำหน้า
+      PREFIX_PATH: /uat
+    volumes:
+      - uat-uploads:/app/app/src/assets/img/doctor/report
+    depends_on:
+      db-uat: { condition: service_healthy }
+
+  db-uat:
+    <<: *db
+    environment:
+      MARIADB_DATABASE: ${UAT_DB_NAME}
+      MARIADB_USER: ${UAT_DB_USER}
+      MARIADB_PASSWORD: ${UAT_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${UAT_DB_ROOT_PASSWORD}
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - uat-db:/var/lib/mysql
+
+  # ---------------- ทางเข้า ----------------
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    networks: [web]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  cloudflared:
+    image: cloudflare/cloudflared:2024.12.2
+    restart: unless-stopped
+    networks: [web]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on: [nginx]
+
+  # ---------------- เครื่องมือ (เปิดเฉพาะตอนใช้: --profile tools) ----------------
+  # เข้าผ่าน SSH tunnel: ssh -L 8335:127.0.0.1:8335 user@server แล้วเปิด http://localhost:8335
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: [tools]
+    networks: [db]
+    environment:
+      PMA_HOSTS: db-prod,db-uat
+    ports:
+      - 127.0.0.1:8335:80
+
+networks:
+  web:
+  db:
+
+volumes:
+  prod-db:
+  prod-uploads:
+  uat-db:
+  uat-uploads:
+
+secrets:
+  appenv-prod:
+    file: ${GAPV4_HOME:-/opt/gapv4}/env/prod.env
+  appenv-uat:
+    file: ${GAPV4_HOME:-/opt/gapv4}/env/uat.env

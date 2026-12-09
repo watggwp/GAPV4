@@ -57,6 +57,7 @@
   "TTN_SENSOR_TOPIC": "",
   "TTN_SENSOR_PORT": "",
   "MQTT_STALE_MINUTES": "",
+  "CRON_ENABLED": "true",
   "WEBHOOK_NOTIFIER": "",
   "NGROK_URL": "",
   "NGROK_AUTHTOKEN": "",

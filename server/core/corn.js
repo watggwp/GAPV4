@@ -12,6 +12,12 @@ const checkUnrecorded = require('./corns/checkUnrecorded');
 const checkMismatch = require('./corns/checkMismatch');
 
 module.exports = function Schedules(connectionPool = new ConnectPool(), socket) {
+    // CRON_ENABLED=false: ไม่รันงานตามเวลา (ใช้กับ UAT ไม่งั้นจะส่ง LINE เตือนผู้ใช้จริงซ้ำกับ production)
+    if (process.env.CRON_ENABLED === "false") {
+        console.log("cron ปิดอยู่ (CRON_ENABLED=false)")
+        return
+    }
+
     cron.schedule("0 6 * * *", async () => {
         console.log("Start Schedules GAP")
 
