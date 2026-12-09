@@ -10,6 +10,38 @@ const fs = require("fs")
 
 const BANGKOK_OFFSET_MS = 7 * 60 * 60 * 1000
 
+// สถานะสำหรับ /api/heartbeat/mqtt
+const state = {
+    enabled: false,
+    connected: false,
+    startedAt: null,       // ใช้เป็นจุดเริ่มนับ ไม่ให้ขึ้นว่าเสียทันทีหลังรีสตาร์ท
+    lastMessageAt: null,   // ได้ข้อความจาก TTN ล่าสุด
+    lastDeliveredAt: null, // ส่งเข้า API สำเร็จล่าสุด
+    lastError: null
+}
+
+function staleMinutes() {
+    return Number(process.env.MQTT_STALE_MINUTES) || 30
+}
+
+// healthy = ต่อ TTN อยู่ และมีข้อมูลส่งเข้า API สำเร็จภายใน MQTT_STALE_MINUTES นาที
+function getMqttStatus(now = Date.now()) {
+    const iso = (t) => (t ? new Date(t).toISOString() : null)
+    const base = {
+        connected: state.connected,
+        stale_minutes: staleMinutes(),
+        last_message_at: iso(state.lastMessageAt),
+        last_delivered_at: iso(state.lastDeliveredAt),
+        last_error: state.lastError
+    }
+    if (!state.enabled) return { healthy: false, status: "disabled", ...base }
+    if (!state.connected) return { healthy: false, status: "disconnected", ...base }
+
+    const since = state.lastDeliveredAt || state.startedAt
+    if (now - since > staleMinutes() * 60 * 1000) return { healthy: false, status: "stale", ...base }
+    return { healthy: true, status: "ok", ...base }
+}
+
 // TTN ส่ง received_at เป็น UTC ความละเอียดระดับนาโนวินาที เช่น 2026-12-09T03:04:05.123456789Z
 // แปลงเป็นเวลาไทยแบบเดียวกับสคริปต์ Python เดิม: 2026-12-09T10:04:05.123456+07:00
 function toBangkokIso(receivedAt) {
@@ -62,6 +94,9 @@ function startMqttBridge(apiPort) {
         return null
     }
 
+    state.enabled = true
+    state.startedAt = Date.now()
+
     const client = mqtt.connect({
         host: broker,
         port: Number(process.env.TTN_SENSOR_PORT) || 1883,
@@ -73,15 +108,23 @@ function startMqttBridge(apiPort) {
 
     client.on("connect", () => {
         console.log("✅ MQTT connected")
+        state.connected = true
         client.subscribe(topic, (err) => {
             if (err) console.error("❌ MQTT subscribe ไม่สำเร็จ:", err.message)
         })
     })
     client.on("reconnect", () => console.log("🔁 MQTT กำลังเชื่อมต่อใหม่..."))
-    client.on("close", () => console.log("⚠️ MQTT disconnected"))
-    client.on("error", (err) => console.error("❌ MQTT error:", err.message))
+    client.on("close", () => {
+        if (state.connected) console.log("⚠️ MQTT disconnected")
+        state.connected = false
+    })
+    client.on("error", (err) => {
+        console.error("❌ MQTT error:", err.message)
+        state.lastError = err.message
+    })
 
     client.on("message", async (_topic, raw) => {
+        state.lastMessageAt = Date.now()
         let result
         try {
             result = buildPayload(JSON.parse(raw.toString()), deviceConfigMap)
@@ -105,10 +148,14 @@ function startMqttBridge(apiPort) {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(result.data)
             })
-            if (!response.ok) {
+            if (response.ok) {
+                state.lastDeliveredAt = Date.now()
+            } else {
+                state.lastError = `API ${response.status} (${result.deviceId})`
                 console.error(`❌ MQTT → API ไม่สำเร็จ: ${endpoint} → ${response.status} ${await response.text()}`)
             }
         } catch (err) {
+            state.lastError = `API ${err.message} (${result.deviceId})`
             console.error(`❗ MQTT → API error: ${endpoint}`, err.message)
         }
     })
@@ -116,4 +163,4 @@ function startMqttBridge(apiPort) {
     return client
 }
 
-module.exports = { startMqttBridge, buildPayload, toBangkokIso }
+module.exports = { startMqttBridge, getMqttStatus, buildPayload, toBangkokIso }
