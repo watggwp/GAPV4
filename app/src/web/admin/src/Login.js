@@ -59,6 +59,9 @@ const Login = ({ setBodyFileMain, state = false, socket }) => {
                     } else if (context === "account_deleted") {
                         setErrorMessage("ผู้ใช้บัญชีนี้ถูกลบ");
                         ErrorLogin.current.setAttribute("show", "");
+                    } else if (context === "too_many_attempts") {
+                        setErrorMessage("ใส่รหัสผ่านผิดหลายครั้งเกินไป กรุณารอ 15 นาทีแล้วลองใหม่");
+                        ErrorLogin.current.setAttribute("show", "");
                     } else {
                         setErrorMessage("รหัสประจำตัวผู้ดูแลระบบหรือรหัสผ่านไม่ถูกต้อง");
                         ErrorLogin.current.setAttribute("show", "");
