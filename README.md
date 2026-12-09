@@ -33,7 +33,7 @@
         npm run migrate -- deploy    # ฐานข้อมูล server
         npm run migrate:status       # ดูว่าไฟล์ไหนรันแล้ว
         ```
-      - รายละเอียดการเพิ่ม migration ดูที่ `SQL/migrations/README.md` (ไฟล์ `SQL/main/Structure Database.sql` เก่าและขาดหลายตาราง ไม่ต้องใช้แล้ว)
+      - รายละเอียดการเพิ่ม migration ดูที่ `SQL/migrations/README.md` (ไฟล์ `SQL/archive/main/Structure Database.sql` เก่าและขาดหลายตาราง ไม่ต้องใช้แล้ว)
       - setup user admin
         ```sql
         INSERT INTO `admin` 

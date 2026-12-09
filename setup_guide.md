@@ -60,13 +60,19 @@ npm run migrate -- deploy  # ฐานข้อมูล server (DATABASE_SER)
 ```
 
 > [!NOTE]
-> ไฟล์ `SQL/main/Structure Database.sql` เดิมขาดหลายตาราง ให้ใช้ migration แทน (ดู `SQL/migrations/README.md`)
+> ไฟล์ `SQL/archive/main/Structure Database.sql` เดิมขาดหลายตาราง ให้ใช้ migration แทน (ดู `SQL/migrations/README.md`)
 
-#### 2.3 Import ข้อมูล (ถ้ามี)
-ถ้าต้องการข้อมูลเริ่มต้น ให้ import ไฟล์ `gapv3_data.sql`:
+#### 2.3 ติดตั้งพร้อมข้อมูล (แทนข้อ 2.2)
+ถ้าต้องการข้อมูลเดิมทั้งหมด (ศูนย์ พืช ปุ๋ย สารเคมี บัญชีผู้ใช้ ฯลฯ) ให้ import `gapv4_data.sql` ที่ root ของโปรเจกต์ลงฐานข้อมูล**ว่าง**
+ไฟล์นี้มีโครงสร้างครบ 48 ตารางและ migration 000–003 แล้ว จึงไม่ต้องรัน `npm run migrate` ก่อน
 ```powershell
-mysql -u root -p gapv3 < "d:\งาน\GAPV4-main\gapv3_data.sql"
+mysql -u root -p -e "CREATE DATABASE gapv4 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
+mysql -u root -p gapv4 < gapv4_data.sql
+npm run migrate:status   # ต้องขึ้น applied 000–003
 ```
+> [!WARNING]
+> `gapv4_data.sql` มีบัญชีผู้ใช้จริง (หมอ เกษตรกร admin) อย่าแชร์ออกนอกทีม
+> ไฟล์ `gapv3_data.sql` เดิมเป็นโครงสร้างเก่า ใช้ร่วมกับ migration ไม่ได้
 
 #### 2.4 เพิ่ม Admin User
 ```sql
@@ -390,7 +396,7 @@ REACT_APP_API_PUBLIC = aaaa-xx-xx-xx.ngrok-free.app
 GAPV4-main/
 ├── server/          ← Backend Express.js API
 ├── app/             ← Frontend React source
-├── SQL/main/        ← ไฟล์ SQL สร้าง database
+├── SQL/migrations/  ← ไฟล์ SQL สร้าง database (npm run migrate)
 ├── InitEnv/         ← ไฟล์ config สำหรับสร้าง .env
 ├── scripts/         ← Scripts สำหรับ run React dev server
 ├── config/          ← Webpack config
