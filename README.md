@@ -231,6 +231,8 @@
 * **`TTN_SENSOR_USERNAME`** : Username ในการต่อ MQTT ของ TTN
 * **`TTN_SENSOR_PASSWORD`** : Password (หรือ API Key) สำหรับต่อ MQTT ของ TTN
 * **`TTN_SENSOR_TOPIC`** : Topic MQTT ที่ใช้ Subscribe อ่านค่าเซ็นเซอร์ที่ส่งเข้ามา (Uplink)
+* **`TTN_SENSOR_PORT`** : Port ของ MQTT Broker (ไม่บังคับ ค่าเริ่มต้น `1883`)
+* **`MQTT_ENABLED`** : `true` = ให้เว็บรับข้อมูลเซนเซอร์จาก TTN เอง (`server/mqtt/mqttBridge.js`) แทนสคริปต์ Python เปิดแค่ production ตัวเดียว ไม่งั้นข้อมูลจะเข้าหลายฐานข้อมูล
 
 #### การตั้งค่า Ngrok
 * **`NGROK_URL`** : URL ชั่วคราวที่ได้จาก Ngrok
