@@ -8,7 +8,7 @@
 #   prod.env   ค่าของแอป production (เทมเพลตใน README)
 #   uat.env    ค่าของแอป UAT
 #
-# ปกติไม่ต้องสั่งเอง ใช้ deploy/deploy.sh (GitHub Actions เรียกให้)
+# ปกติไม่ต้องสั่งเอง ใช้ bash deploy/deploy.sh uat|prod|both
 # สั่งเอง: docker compose -p gapv4 --env-file /opt/gapv4/env/stack.env -f deploy/docker-compose.yaml <คำสั่ง>
 
 name: gapv4

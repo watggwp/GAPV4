@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy GAPV4 บน server (GitHub Actions เรียกผ่าน .github/workflows/deploy.yml หรือสั่งเองก็ได้)
+# deploy GAPV4 บน server: SSH เข้าเครื่อง แล้วสั่งในโฟลเดอร์โค้ด (/opt/gapv4/app) หลัง git pull
 #
 #   bash deploy/deploy.sh uat      # UAT อย่างเดียว
 #   bash deploy/deploy.sh prod     # production อย่างเดียว
@@ -24,6 +24,13 @@ KEEP_BACKUPS="${KEEP_BACKUPS:-14}"
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-180}"
 
 cd "$(dirname "$0")/.."
+
+# production ต้องมาจาก main เท่านั้น (กันเผลอเอา branch ทดลองขึ้นของจริง)
+branch="$(git rev-parse --abbrev-ref HEAD)"
+if [ "$TARGET" != uat ] && [ "$branch" != main ]; then
+  echo "production deploy ได้จาก main เท่านั้น (ตอนนี้อยู่ที่ $branch) สลับด้วย: git switch main && git pull" >&2
+  exit 1
+fi
 
 compose() {
   docker compose -p gapv4 --env-file "$ENV_DIR/stack.env" -f deploy/docker-compose.yaml "$@"

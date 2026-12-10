@@ -108,7 +108,7 @@
 ผู้ใช้ ─► Cloudflare ─► cloudflared ─► nginx ─┬─ https://gapv4.online/      ─► app-prod ─► db-prod (MariaDB)
                                             └─ https://gapv4.online/uat/  ─► app-uat  ─► db-uat
 ```
-ทุกตัวอยู่ใน `deploy/docker-compose.yaml` และ deploy ด้วยปุ่มบน GitHub (GitHub Actions + self-hosted runner) ไม่ต้องเข้าเครื่อง server
+ทุกตัวอยู่ใน `deploy/docker-compose.yaml` deploy โดย SSH เข้า server แล้วสั่ง `bash deploy/deploy.sh`
 
 | ไฟล์ | หน้าที่ |
 |---|---|
@@ -117,13 +117,10 @@
 | `deploy/nginx.conf` | แบ่ง `/` ไป production และ `/uat/` ไป UAT, socket.io, อัปโหลดได้ถึง 50MB |
 | `deploy/deploy.sh` | สำรอง DB → build → migrate → เปิดแอปใหม่ → รอ heartbeat ผ่าน |
 | `deploy/import-db.sh` | นำข้อมูลเข้าฐานข้อมูล (ย้ายระบบครั้งแรก / กู้คืนจาก backup) |
-| `.github/workflows/deploy.yml` | ปุ่ม Deploy ในแท็บ Actions |
 
-ค่าจริงทั้งหมดอยู่บน server ที่ `/opt/gapv4/env/` (ไม่อยู่ใน git และไม่ถูกฝังใน image) ไฟล์สำรองฐานข้อมูลอยู่ที่ `/opt/gapv4/backups/`
+โค้ดอยู่บน server ที่ `/opt/gapv4/app` ค่าจริงทั้งหมดอยู่ที่ `/opt/gapv4/env/` (ไม่อยู่ใน git และไม่ถูกฝังใน image) ไฟล์สำรองฐานข้อมูลอยู่ที่ `/opt/gapv4/backups/`
 
 #### ติดตั้งครั้งแรก (ทำบน server ครั้งเดียว ผ่าน SSH)
-> ⚠️ ทำ repo เป็น **private** ก่อนติดตั้ง runner (runner รันโค้ดจาก repo บน server ถ้า repo เป็น public คนอื่นสั่งรันคำสั่งบน server ได้)
-
 1. **ติดตั้ง Docker**
    ```bash
    curl -fsSL https://get.docker.com | sh
@@ -173,41 +170,49 @@
 5. **Cloudflare Tunnel ตัวใหม่** (ตัวเดิมบนเครื่อง Windows ยังใช้ต่อได้ระหว่างย้าย)
    Cloudflare dashboard → **Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared** → ตั้งชื่อ เช่น `gapv4-docker` → คัดลอก **token** (ข้อความยาวหลัง `--token`) ไปใส่ `TUNNEL_TOKEN` ใน `stack.env`
    แท็บ **Public Hostname → Add**: Domain `gapv4.online` (Subdomain ว่าง) · Type `HTTP` · URL `nginx:80`
-6. **ติดตั้ง GitHub self-hosted runner**
-   GitHub → repo → **Settings → Actions → Runners → New self-hosted runner → Linux** แล้วทำตามคำสั่งที่ GitHub แสดง (ใช้ user เดียวกับข้อ 1) ตอน `./config.sh` ถามเรื่อง label ให้ใส่ `gapv4` จากนั้นติดตั้งเป็น service:
+6. **ดึงโค้ดลง server** (repo เป็น private: ใช้ deploy key แบบอ่านอย่างเดียว)
    ```bash
-   sudo ./svc.sh install && sudo ./svc.sh start
+   ssh-keygen -t ed25519 -f ~/.ssh/gapv4_deploy -N "" && cat ~/.ssh/gapv4_deploy.pub
    ```
-   หน้า Runners ต้องขึ้น **Idle** (สีเขียว)
-7. **ลอง deploy UAT ครั้งแรก**: GitHub → **Actions → Deploy → Run workflow** → branch `main` · target `uat` (ฐานข้อมูลว่าง migration สร้างตารางให้)
+   คัดลอกข้อความที่ได้ไปใส่ GitHub → repo → **Settings → Deploy keys → Add deploy key** (ไม่ต้องติ๊ก Allow write access) แล้ว
+   ```bash
+   GIT_SSH_COMMAND="ssh -i ~/.ssh/gapv4_deploy" git clone git@github.com:watggwp/GAPV4.git /opt/gapv4/app
+   cd /opt/gapv4/app && git config core.sshCommand "ssh -i ~/.ssh/gapv4_deploy"
+   ```
+7. **ลอง deploy UAT ครั้งแรก** (ฐานข้อมูลว่าง migration สร้างตารางให้)
+   ```bash
+   cd /opt/gapv4/app && bash deploy/deploy.sh uat
+   ```
 8. **ย้ายข้อมูลจริงเข้า production**
    - บนเครื่องเดิม (Windows): `mysqldump -u <user> -p --single-transaction --routines --triggers <ชื่อฐานข้อมูล> > gapv4-prod.sql`
    - ส่งไฟล์ไป server: `scp gapv4-prod.sql <user>@<server>:/tmp/`
-   - บน server ในโฟลเดอร์ที่ runner checkout ไว้ (`~/actions-runner/_work/GAPV4/GAPV4`):
+   - บน server:
      ```bash
-     bash deploy/import-db.sh prod /tmp/gapv4-prod.sql && rm /tmp/gapv4-prod.sql
+     cd /opt/gapv4/app && bash deploy/import-db.sh prod /tmp/gapv4-prod.sql && rm /tmp/gapv4-prod.sql
      ```
-9. **deploy production**: Actions → Deploy → branch `main` · target `prod` แล้วเปิด `https://gapv4.online/api/heartbeat` ต้องได้ `{"status":"ok","db":"ok"}`
+9. **deploy production**: `cd /opt/gapv4/app && bash deploy/deploy.sh prod` แล้วเปิด `https://gapv4.online/api/heartbeat` ต้องได้ `{"status":"ok","db":"ok"}`
 10. **สลับไปใช้ระบบใหม่**
     - LINE Developers: Webhook URL → `https://gapv4.online/messageAPI` และ Endpoint URL ของ LIFF ทุกตัว → `https://gapv4.online/farmer/...`, `https://gapv4.online/doctor`
     - UptimeRobot: เปลี่ยน URL เป็น `https://gapv4.online/...`
     - ปิดของเดิมบนเครื่อง Windows: backend/หน้าเว็บที่รันด้วย npm, cloudflared ตัวเก่า และ `mqtt_to_api.py` (ไม่งั้นข้อมูลเซนเซอร์เข้าซ้ำ)
 
 #### Deploy (ทุกครั้งที่มีโค้ดใหม่)
-GitHub → **Actions → Deploy → Run workflow** → เลือก branch และ target
-- `uat` : deploy จาก branch ไหนก็ได้ ไว้ลองงานก่อน merge
-- `prod` / `both` : เฉพาะ `main` (`both` = UAT ก่อน ผ่านแล้วค่อย production)
+SSH เข้า server แล้ว
+```bash
+cd /opt/gapv4/app
+git switch main && git pull          # UAT จะลอง branch อื่นก็ได้: git switch <branch> && git pull
+bash deploy/deploy.sh uat            # หรือ prod / both (both = UAT ก่อน ผ่านแล้วค่อย production)
+```
+`prod` / `both` สั่งได้เฉพาะตอนอยู่ที่ `main` (สคริปต์เช็กให้)
 
 สคริปต์ทำตามลำดับ และหยุดทันทีถ้าขั้นไหนพัง (แอปตัวเดิมยังรันอยู่จนถึงขั้นเปิดแอปใหม่):
 1. สำรองฐานข้อมูลไว้ที่ `/opt/gapv4/backups/<stage>-<วันเวลา>.sql.gz` (เก็บ 14 ไฟล์ล่าสุดต่อ stage) ตรวจว่า dump สมบูรณ์
 2. build image ใหม่ (หน้าเว็บ + backend)
 3. รัน migration (`node scripts/migrate.js deploy`)
-4. เปิดแอปตัวใหม่ แล้วรอ `/api/heartbeat` ตอบ 200 (ไม่เกิน 3 นาที) ถ้าไม่ผ่านจะแสดง log ใน Actions และขึ้น ❌
-
-ดูผลและ log ได้ในแท็บ Actions และกล่อง Deployments หน้า repo (environment `uat` / `production`)
+4. เปิดแอปตัวใหม่ แล้วรอ `/api/heartbeat` ตอบ 200 (ไม่เกิน 3 นาที) ถ้าไม่ผ่านจะแสดง log ของแอปบนหน้าจอ
 
 #### ย้อนกลับ (rollback)
-- **โค้ด**: revert PR ที่มีปัญหาบน GitHub แล้ว deploy ใหม่
+- **โค้ด**: revert PR ที่มีปัญหาบน GitHub แล้ว `git pull` และ deploy ใหม่
 - **ข้อมูล**: ถ้า migration หรือการแปลงรหัสผ่าน (bcrypt) ทำไปแล้ว ต้องย้อนฐานข้อมูลด้วย
   ```bash
   bash deploy/import-db.sh prod /opt/gapv4/backups/prod-<วันเวลา>.sql.gz
@@ -216,7 +221,7 @@ GitHub → **Actions → Deploy → Run workflow** → เลือก branch �
 
 #### คำสั่งดูแลบน server
 ```bash
-cd ~/actions-runner/_work/GAPV4/GAPV4
+cd /opt/gapv4/app
 alias gapv4='docker compose -p gapv4 --env-file /opt/gapv4/env/stack.env -f deploy/docker-compose.yaml'
 gapv4 ps                          # สถานะทุก container (healthy = ปกติ)
 gapv4 logs -f --tail 100 app-prod # log ของ production

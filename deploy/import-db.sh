@@ -32,4 +32,4 @@ echo "import $FILE → db-$STAGE"
 if [[ "$FILE" == *.gz ]]; then reader=(gzip -dc "$FILE"); else reader=(cat "$FILE"); fi
 "${reader[@]}" | compose exec -T "db-$STAGE" sh -c 'exec mariadb -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"'
 
-echo "เสร็จ ต่อไป deploy $STAGE (GitHub Actions หรือ bash deploy/deploy.sh $STAGE) เพื่อรัน migration และเปิดแอป"
+echo "เสร็จ ต่อไป deploy $STAGE (bash deploy/deploy.sh $STAGE) เพื่อรัน migration และเปิดแอป"
