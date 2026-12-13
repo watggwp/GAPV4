@@ -104,6 +104,9 @@
 
 ### Deployment (Docker บน server Ubuntu)
 
+<details>
+<summary>คลิกเพื่อดูวิธีติดตั้งและ Deploy Docker บน server Ubuntu (<code>deploy.sh</code> / <code>import-db.sh</code>)</summary>
+
 ```
 ผู้ใช้ ─► Cloudflare ─► cloudflared ─► nginx ─┬─ https://gapv4.online/      ─► app-prod ─► db-prod (MariaDB)
                                             └─ https://gapv4.online/uat/  ─► app-uat  ─► db-uat
@@ -231,7 +234,44 @@ gapv4 --profile tools up -d phpmyadmin   # phpMyAdmin (ปิดด้วย: ga
 ```
 ข้อมูลถาวรอยู่ใน Docker volume `gapv4_prod-db`, `gapv4_prod-uploads` (รูปแนบคำแนะนำของหมอ), `gapv4_uat-db`, `gapv4_uat-uploads` ห้ามสั่ง `docker compose down -v` (ลบข้อมูลทั้งหมด)
 
+</details>
+
+### Deployment (Docker บน Windows)
+
+<details>
+<summary>คลิกเพื่อดูวิธีติดตั้งและ Deploy Docker บน Windows (<code>deploy-windows.bat</code> / <code>test (1).bat</code>)</summary>
+
+1. **สิ่งที่ต้องมี:** ติดตั้ง [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/) และเปิดใช้งานให้พร้อม
+2. **เตรียมโฟลเดอร์ไฟล์ env** (ค่าเริ่มต้น `GAPV4_HOME=D:\gapv4-docker` หากต้องการเปลี่ยนให้ `set GAPV4_HOME=...` ก่อนรัน):
+   - สร้างโฟลเดอร์ `D:\gapv4-docker\env\`
+   - สร้างไฟล์ `stack.env`, `prod.env`, `uat.env` ในโฟลเดอร์นั้น (ใช้โครงสร้างเดียวกับหัวข้อ Ubuntu ด้านบน)
+3. **คำสั่ง Deploy:**
+   - **ใช้ `deploy\deploy-windows.bat`**
+     ```bat
+     deploy\deploy-windows.bat prod            :: deploy production (ค่าเริ่มต้น)
+     deploy\deploy-windows.bat uat             :: deploy UAT
+     deploy\deploy-windows.bat rebuild         :: rebuild production แบบ --no-cache
+     deploy\deploy-windows.bat uat --no-cache  :: rebuild UAT แบบ --no-cache
+     deploy\deploy-windows.bat stop            :: หยุด container ทั้งหมด
+     ```
+   - **ใช้ `deploy\test (1).bat`** (ดับเบิลคลิกเพื่อเปิดเมนู Interactive ได้เลย หรือสั่งผ่าน CLI):
+     ```bat
+     deploy\test (1).bat prod                  :: deploy production
+     deploy\test (1).bat uat                   :: deploy UAT
+     deploy\test (1).bat importsql prod        :: import ไฟล์ .sql เข้า DB ของ prod (มีหน้าจอยืนยัน)
+     deploy\test (1).bat status                :: ดูสถานะ container
+     deploy\test (1).bat logs prod             :: ดู log ล่าสุดของ app-prod
+     deploy\test (1).bat stop                  :: หยุด container ทั้งหมด
+     ```
+4. **กรณีเปิดหน้าเว็บใน Docker แล้วเจอ 404** (แต่รันผ่าน `npm` เข้าได้): ดูวิธีแก้ใน [`deploy/DOCKER_DEPLOY_TROUBLESHOOTING.md`](deploy/DOCKER_DEPLOY_TROUBLESHOOTING.md)
+
+</details>
+
 ### รันบนเครื่องแบบไม่ใช้ Docker (เครื่อง Windows เดิม)
+
+<details>
+<summary>คลิกเพื่อดูวิธีอัปเดตเวอร์ชันและย้าย MQTT บนเครื่อง Windows เดิม (ไม่ใช้ Docker)</summary>
+
    - อัปเดตเวอร์ชัน (ทำตามลำดับ)
       1. **สำรองฐานข้อมูลก่อน** (รหัสผ่านที่ถูกแปลงเป็น bcrypt แล้ว ย้อนกลับไปใช้โค้ดเก่าไม่ได้ ถ้าจะย้อนต้องย้อนฐานข้อมูลด้วย)
       2. `git pull`
@@ -244,6 +284,8 @@ gapv4 --profile tools up -d phpmyadmin   # phpMyAdmin (ปิดด้วย: ga
       1. ใส่ `MQTT_ENABLED=true` ใน `.env` ของ production (UAT ไม่ต้องใส่)
       2. **ปิด `server/mqtt/mqtt_to_api.py`** ไม่งั้นข้อมูลเข้าซ้ำ 2 แถว
       3. รีสตาร์ท backend แล้วดู log ว่ามี `✅ MQTT connected` และมีข้อมูลใหม่ในตาราง `weather_greenhouse` / `weather_station`
+
+</details>
 
 ### Tool and Technical
    - Fontend
