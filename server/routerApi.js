@@ -17,6 +17,24 @@ module.exports = function router(app) {
     app.get('/admin/group' , (req, res) => {
         res.sendFile(__dirname.replace('\server' , '/build/admin/index.html'));
     });
+    app.get('/admin/schedules' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/admin/index.html'));
+    });
+    app.get('/admin/schedules/:station_id' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/admin/index.html'));
+    });
+    app.get('/admin/schedules/:station_id/:plant_id' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/admin/index.html'));
+    });
+    app.get('/admin/station' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/admin/index.html'));
+    });
+    app.get('/admin/weather-station' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/admin/index.html'));
+    });
+    app.get('/admin/form-plant' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/admin/index.html'));
+    });
  
     // router doctor
     app.get('/doctor' , (req, res) => {
@@ -83,6 +101,9 @@ module.exports = function router(app) {
     app.get('/farmer/houses' , (req, res) => {
         res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
     });
+    app.get('/farmer/houses/:greenhouse_id' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
+    });
 
     app.get('/farmer/house' , (req, res) => {
         res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
@@ -91,11 +112,21 @@ module.exports = function router(app) {
     app.get('/farmer/weather-station' , (req, res) => {
         res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
     });
+
+    app.get('/farmer/gap' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
+    });
     
     app.get('/farmer/form' , (req, res) => {
         res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
     });
     app.get('/farmer/form/:id_farm' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
+    });
+    app.get('/farmer/form/:id_farm/information' , (req, res) => {
+        res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
+    });
+    app.get('/farmer/form/:id_farm/cards' , (req, res) => {
         res.sendFile(__dirname.replace('\server' , '/build/farmer/index.html'));
     });
     app.get('/farmer/form/:id_farm/:id_form_plant/:page' , (req, res) => {
