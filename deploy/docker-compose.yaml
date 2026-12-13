@@ -47,7 +47,9 @@ services:
       context: ..
       dockerfile: deploy/Dockerfile
       args: { STAGE: prod }
-      secrets: [appenv-prod]
+      secrets:
+        - source: appenv-prod
+          target: appenv
     env_file: ${GAPV4_HOME:-/opt/gapv4}/env/prod.env
     environment:
       # ค่าที่ compose กำหนดเอง ทับค่าใน prod.env
@@ -80,7 +82,9 @@ services:
       context: ..
       dockerfile: deploy/Dockerfile
       args: { STAGE: uat }
-      secrets: [appenv-uat]
+      secrets:
+        - source: appenv-uat
+          target: appenv
     env_file: ${GAPV4_HOME:-/opt/gapv4}/env/uat.env
     environment:
       HOST_DB_CONTAINER: db-uat
