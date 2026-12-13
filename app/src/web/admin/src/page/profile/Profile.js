@@ -23,11 +23,24 @@ const ProfilePage = ({RefPop , setPopup , session , returnToHome , FetchProfileR
     const PasswordNew = useRef()
     const PasswordAgain = useRef()
     const Password = useRef()
+    const FrameRef = useRef()
 
     useEffect(()=>{
         setLoadImage(false)
         FetchProfile()
     } , []);
+
+    useEffect(() => {
+        const overlay = RefPop && RefPop.current;
+        if (!overlay) return;
+        const handleMouseDown = (e) => {
+            if (FrameRef.current && !FrameRef.current.contains(e.target)) {
+                Close();
+            }
+        };
+        overlay.addEventListener("mousedown", handleMouseDown);
+        return () => overlay.removeEventListener("mousedown", handleMouseDown);
+    }, []);
 
     const FetchProfile = async () => {
         const fetchProfile = await clientMo.get("/api/admin/profile/get");
@@ -146,7 +159,7 @@ const ProfilePage = ({RefPop , setPopup , session , returnToHome , FetchProfileR
     return(
         getProfile.length !== 0 ?
             <section className="profile-page">
-                <div className="frame-profile">
+                <div className="frame-profile" ref={FrameRef}>
                     <div className="profile-detail">
                         <div className="frame-head">
                             <span className="head">ข้อมูลส่วนตัว</span>
