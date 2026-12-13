@@ -513,6 +513,9 @@ REACT_APP_UID_USER_TEST=
 
 เมื่อเพิ่มตัวแปรใหม่ในโค้ด ให้แก้ **ทั้ง 3 ที่** ให้ตรงกัน: กล่องด้านบนนี้, `InitEnv/jsonEnv.example.json` และรายการคำอธิบายด้านล่าง (ห้ามใส่ค่าจริง)
 
+<details>
+<summary><b>คำอธิบายตัวแปร Environment Variables (กดเพื่อเปิด)</b></summary>
+
 เอกสารส่วนนี้อธิบายถึงตัวแปร Environment Variables ในไฟล์ `.env` ที่จำเป็นสำหรับการรันระบบ
 
 #### การตั้งค่า Database (Database Configuration)
@@ -612,6 +615,8 @@ REACT_APP_UID_USER_TEST=
 #### ระบบ Testing & Debugging
 * **`REACT_APP_UID_USER_TEST`** : ใส่ LINE UID ของเกษตรกร เพื่อจำลองการล็อกอิน (ใช้ทดสอบตอน Dev แบบรันบน Local โดยไม่ต้องเปิดผ่านไลน์)
 * **`GENERATE_SOURCEMAP`** : ถ้าตั้งเป็น `false` จะไม่สร้างไฟล์ sourcemap ตอน build React **ควรตั้ง `false` ตอน build production** ไม่งั้นใครก็เปิดดูโค้ด React ต้นฉบับได้จาก DevTools
+
+</details>
 
 ### ความปลอดภัย (Security)
 #### การ login
