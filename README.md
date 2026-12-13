@@ -105,7 +105,7 @@
 ### Deployment (Docker บน server Ubuntu)
 
 <details>
-<summary>คลิกเพื่อดูวิธีติดตั้งและ Deploy Docker บน server Ubuntu (<code>deploy.sh</code> / <code>import-db.sh</code>)</summary>
+<summary><strong>🐧 [คลิกเพื่อขยาย] วิธีติดตั้งและ Deploy Docker บน server Ubuntu (<code>deploy.sh</code> / <code>import-db.sh</code>)</strong></summary>
 
 ```
 ผู้ใช้ ─► Cloudflare ─► cloudflared ─► nginx ─┬─ https://gapv4.online/      ─► app-prod ─► db-prod (MariaDB)
@@ -239,7 +239,7 @@ gapv4 --profile tools up -d phpmyadmin   # phpMyAdmin (ปิดด้วย: ga
 ### Deployment (Docker บน Windows)
 
 <details>
-<summary>คลิกเพื่อดูวิธีติดตั้งและ Deploy Docker บน Windows (<code>deploy-windows.bat</code> / <code>test (1).bat</code>)</summary>
+<summary><strong>🪟 [คลิกเพื่อขยาย] วิธีติดตั้งและ Deploy Docker บน Windows (<code>deploy-windows.bat</code> / <code>test (1).bat</code>)</strong></summary>
 
 1. **สิ่งที่ต้องมี:** ติดตั้ง [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/) และเปิดใช้งานให้พร้อม
 2. **เตรียมโฟลเดอร์ไฟล์ env** (ค่าเริ่มต้น `GAPV4_HOME=D:\gapv4-docker` หากต้องการเปลี่ยนให้ `set GAPV4_HOME=...` ก่อนรัน):
@@ -270,7 +270,7 @@ gapv4 --profile tools up -d phpmyadmin   # phpMyAdmin (ปิดด้วย: ga
 ### รันบนเครื่องแบบไม่ใช้ Docker (เครื่อง Windows เดิม)
 
 <details>
-<summary>คลิกเพื่อดูวิธีอัปเดตเวอร์ชันและย้าย MQTT บนเครื่อง Windows เดิม (ไม่ใช้ Docker)</summary>
+<summary><strong>💻 [คลิกเพื่อขยาย] วิธีอัปเดตเวอร์ชันและย้าย MQTT บนเครื่อง Windows เดิม (ไม่ใช้ Docker)</strong></summary>
 
    - อัปเดตเวอร์ชัน (ทำตามลำดับ)
       1. **สำรองฐานข้อมูลก่อน** (รหัสผ่านที่ถูกแปลงเป็น bcrypt แล้ว ย้อนกลับไปใช้โค้ดเก่าไม่ได้ ถ้าจะย้อนต้องย้อนฐานข้อมูลด้วย)
@@ -313,7 +313,7 @@ gapv4 --profile tools up -d phpmyadmin   # phpMyAdmin (ปิดด้วย: ga
 **ตั้งค่าครั้งแรก:** กดปุ่ม copy มุมขวาบนของกล่องด้านล่าง (บน GitHub) แล้ววางเป็นไฟล์ `.env` ที่ root ของโปรเจกต์ จากนั้นแก้ค่าใน `<...>` เป็นค่าจริง
 
 <details>
-<summary><b>เทมเพลต .env (กดเพื่อเปิด)</b></summary>
+<summary><strong>📄 [คลิกเพื่อขยาย] เทมเพลตไฟล์ <code>.env</code></strong></summary>
 
 ```env
 # =====================================================================
@@ -514,7 +514,7 @@ REACT_APP_UID_USER_TEST=
 เมื่อเพิ่มตัวแปรใหม่ในโค้ด ให้แก้ **ทั้ง 3 ที่** ให้ตรงกัน: กล่องด้านบนนี้, `InitEnv/jsonEnv.example.json` และรายการคำอธิบายด้านล่าง (ห้ามใส่ค่าจริง)
 
 <details>
-<summary><b>คำอธิบายตัวแปร Environment Variables (กดเพื่อเปิด)</b></summary>
+<summary><strong>⚙️ [คลิกเพื่อขยาย] คำอธิบายตัวแปร Environment Variables</strong></summary>
 
 เอกสารส่วนนี้อธิบายถึงตัวแปร Environment Variables ในไฟล์ `.env` ที่จำเป็นสำหรับการรันระบบ
 
