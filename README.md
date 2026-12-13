@@ -102,83 +102,190 @@
    > ⚠️ **ระบบที่ผู้ใช้จริงใช้ต้องรันด้วย `npm run server` หรือ `npm run server-node` (โหมด `deploy`) เท่านั้น**
    > `npm run server-dev` เป็นโหมด dev ที่ยอมรับ LINE uid ที่ไม่ได้ยืนยัน ใครรู้ uid ของเกษตรกร/หมอจะเข้าระบบเป็นคนนั้นได้
 
-### Deployment
-   - Build frontend
-     - setup env
-         ```powershell
-         set REACT_APP_API_PROD="<--Public url server API-->"
-         ```
+### Deployment (Docker บน server Ubuntu)
 
-     - uat
-         ```powershell
-         deploy/build-client/uat.bat
-         ```
+<details>
+<summary><strong>🐧 [คลิกเพื่อขยาย] วิธีติดตั้งและ Deploy Docker บน server Ubuntu (<code>deploy.sh</code> / <code>import-db.sh</code>)</strong></summary>
 
-     - production
-         ```powershell
-         deploy/build-client/production.bat
-         ```
+```
+ผู้ใช้ ─► Cloudflare ─► cloudflared ─► nginx ─┬─ https://gapv4.online/      ─► app-prod ─► db-prod (MariaDB)
+                                            └─ https://gapv4.online/uat/  ─► app-uat  ─► db-uat
+```
+ทุกตัวอยู่ใน `deploy/docker-compose.yaml` deploy โดย SSH เข้า server แล้วสั่ง `bash deploy/deploy.sh`
 
-   - Start services server
-      - setup env create file docker.env
-         ```
-         USER_DB_DEV=""
-         PASS_DB_DEV=""
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `deploy/Dockerfile` | build หน้าเว็บทั้ง 3 ตัว + image ของ backend (รันด้วย user ที่ไม่ใช่ root) |
+| `deploy/docker-compose.yaml` | app-prod, db-prod, app-uat, db-uat, nginx, cloudflared, phpmyadmin (เปิดเฉพาะตอนใช้) |
+| `deploy/nginx.conf` | แบ่ง `/` ไป production และ `/uat/` ไป UAT, socket.io, อัปโหลดได้ถึง 50MB |
+| `deploy/deploy.sh` | สำรอง DB → build → migrate → เปิดแอปใหม่ → รอ heartbeat ผ่าน |
+| `deploy/import-db.sh` | นำข้อมูลเข้าฐานข้อมูล (ย้ายระบบครั้งแรก / กู้คืนจาก backup) |
 
-         USER_DB_PROD=""
-         PASS_DB_PROD=""
+โค้ดอยู่บน server ที่ `/opt/gapv4/app` ค่าจริงทั้งหมดอยู่ที่ `/opt/gapv4/env/` (ไม่อยู่ใน git และไม่ถูกฝังใน image) ไฟล์สำรองฐานข้อมูลอยู่ที่ `/opt/gapv4/backups/`
 
-         PORT_REVERSE_PROXY=""
-         ```
+#### ติดตั้งครั้งแรก (ทำบน server ครั้งเดียว ผ่าน SSH)
+1. **ติดตั้ง Docker**
+   ```bash
+   curl -fsSL https://get.docker.com | sh
+   sudo usermod -aG docker $USER      # แล้ว logout / login ใหม่ 1 ครั้ง
+   ```
+2. **สร้างโฟลเดอร์ค่าจริง**
+   ```bash
+   sudo mkdir -p /opt/gapv4/env /opt/gapv4/backups
+   sudo chown -R $USER: /opt/gapv4 && chmod 700 /opt/gapv4/env
+   ```
+3. **สร้าง `/opt/gapv4/env/stack.env`** (ค่าของ compose) สุ่มรหัสผ่านด้วย `openssl rand -hex 24`
+   ```env
+   # Cloudflare Tunnel token (ข้อ 5)
+   TUNNEL_TOKEN=<token>
 
-      - uat
-         ```
-         docker compose --env-file ./docker.env -f deploy/docker-compose-uat.yaml up -d
-         ```
+   # ฐานข้อมูล production
+   PROD_DB_NAME=gapv4
+   PROD_DB_USER=gapv4
+   PROD_DB_PASSWORD=<สุ่ม>
+   PROD_DB_ROOT_PASSWORD=<สุ่ม>
 
-      - production
-         ```
-         docker compose --env-file ./docker.env -f deploy/docker-compose-production.yaml up -d
-         ```
+   # ฐานข้อมูล UAT
+   UAT_DB_NAME=gapv4_uat
+   UAT_DB_USER=gapv4_uat
+   UAT_DB_PASSWORD=<สุ่ม>
+   UAT_DB_ROOT_PASSWORD=<สุ่ม>
+   ```
+   ⚠️ รหัสผ่านฐานข้อมูลถูกใช้ตอนสร้างฐานข้อมูลครั้งแรกเท่านั้น เปลี่ยนในไฟล์ภายหลังจะไม่เปลี่ยนรหัสใน DB ที่มีอยู่แล้ว
+4. **สร้าง `/opt/gapv4/env/prod.env` และ `/opt/gapv4/env/uat.env`** จากเทมเพลตในหัวข้อ "Environment Variables" แล้วแก้ตามตารางนี้ (สองไฟล์ต่างกันตรงนี้)
 
-      - reverse proxy
-         ```
-         docker compose -f deploy/docker-compose-reverse-proxy.yaml up -d
-         ```
+   | ตัวแปร | `prod.env` | `uat.env` |
+   |---|---|---|
+   | `URL_SERVER` | `https://gapv4.online` | `https://gapv4.online/uat` |
+   | `URL_DOCTOR` | `https://gapv4.online/doctor` | `https://gapv4.online/uat/doctor` |
+   | `REACT_APP_API_PROD` | `https://gapv4.online` | `https://gapv4.online` (หน้าเว็บ UAT เติม `/uat` เอง) |
+   | `REACT_APP_API_PUBLIC`, `REACT_APP_API_LOCAL` | `gapv4.online` | `gapv4.online` |
+   | `cookie` | `gap_session` | `gap_session_uat` (**ต้องต่างกัน** อยู่โดเมนเดียวกัน ไม่งั้น login ทับกัน) |
+   | `KEY_SESSION` | ค่าสุ่ม | ค่าสุ่มอีกตัว |
+   | `MQTT_ENABLED` | `true` | `false` |
+   | `CRON_ENABLED` | `true` | `false` (ไม่งั้น UAT ส่ง LINE เตือนผู้ใช้จริงซ้ำ) |
+   | LINE channel / LIFF ID | ของจริง | แนะนำ LINE OA ทดสอบแยก + LIFF ที่ endpoint เป็น `https://gapv4.online/uat/...` |
 
-      - service start
-         ```
-         http://localhost:3010 or "REACT_APP_API_PROD"
-         ```
-         - path uat
-            ```
-            /uat
-            ```
-         - path production
-            ```
-            /
-            ```
+   ไม่ต้องใส่ (compose กำหนดให้เอง): `HOST_DB`, `HOST_DB_CONTAINER`, `DATABASE_SER`, `USER_DB`, `PASSWORD_DB`, `REACT_APP_API_PORT`, `PREFIX_PATH`
+   ```bash
+   chmod 600 /opt/gapv4/env/*.env
+   ```
+5. **Cloudflare Tunnel ตัวใหม่** (ตัวเดิมบนเครื่อง Windows ยังใช้ต่อได้ระหว่างย้าย)
+   Cloudflare dashboard → **Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared** → ตั้งชื่อ เช่น `gapv4-docker` → คัดลอก **token** (ข้อความยาวหลัง `--token`) ไปใส่ `TUNNEL_TOKEN` ใน `stack.env`
+   แท็บ **Public Hostname → Add**: Domain `gapv4.online` (Subdomain ว่าง) · Type `HTTP` · URL `nginx:80`
+6. **ดึงโค้ดลง server** (repo เป็น private: ใช้ deploy key แบบอ่านอย่างเดียว)
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/gapv4_deploy -N "" && cat ~/.ssh/gapv4_deploy.pub
+   ```
+   คัดลอกข้อความที่ได้ไปใส่ GitHub → repo → **Settings → Deploy keys → Add deploy key** (ไม่ต้องติ๊ก Allow write access) แล้ว
+   ```bash
+   GIT_SSH_COMMAND="ssh -i ~/.ssh/gapv4_deploy" git clone git@github.com:watggwp/GAPV4.git /opt/gapv4/app
+   cd /opt/gapv4/app && git config core.sshCommand "ssh -i ~/.ssh/gapv4_deploy"
+   ```
+7. **ลอง deploy UAT ครั้งแรก** (ฐานข้อมูลว่าง migration สร้างตารางให้)
+   ```bash
+   cd /opt/gapv4/app && bash deploy/deploy.sh uat
+   ```
+8. **ย้ายข้อมูลจริงเข้า production**
+   - บนเครื่องเดิม (Windows): `mysqldump -u <user> -p --single-transaction --routines --triggers <ชื่อฐานข้อมูล> > gapv4-prod.sql`
+   - ส่งไฟล์ไป server: `scp gapv4-prod.sql <user>@<server>:/tmp/`
+   - บน server:
+     ```bash
+     cd /opt/gapv4/app && bash deploy/import-db.sh prod /tmp/gapv4-prod.sql && rm /tmp/gapv4-prod.sql
+     ```
+9. **deploy production**: `cd /opt/gapv4/app && bash deploy/deploy.sh prod` แล้วเปิด `https://gapv4.online/api/heartbeat` ต้องได้ `{"status":"ok","db":"ok"}`
+10. **สลับไปใช้ระบบใหม่**
+    - LINE Developers: Webhook URL → `https://gapv4.online/messageAPI` และ Endpoint URL ของ LIFF ทุกตัว → `https://gapv4.online/farmer/...`, `https://gapv4.online/doctor`
+    - UptimeRobot: เปลี่ยน URL เป็น `https://gapv4.online/...`
+    - ปิดของเดิมบนเครื่อง Windows: backend/หน้าเว็บที่รันด้วย npm, cloudflared ตัวเก่า และ `mqtt_to_api.py` (ไม่งั้นข้อมูลเซนเซอร์เข้าซ้ำ)
 
-   - Update UAT
-      ```powershell
-         deploy/build-client/uat.bat
-      ```
-      ```
-         docker restart <--container name uat-->
-      ```
+#### Deploy (ทุกครั้งที่มีโค้ดใหม่)
+SSH เข้า server แล้ว
+```bash
+cd /opt/gapv4/app
+git switch main && git pull          # UAT จะลอง branch อื่นก็ได้: git switch <branch> && git pull
+bash deploy/deploy.sh uat            # หรือ prod / both (both = UAT ก่อน ผ่านแล้วค่อย production)
+```
+`prod` / `both` สั่งได้เฉพาะตอนอยู่ที่ `main` (สคริปต์เช็กให้)
 
-   - อัปเดตเวอร์ชันบนเครื่อง production (ทำตามลำดับ)
+สคริปต์ทำตามลำดับ และหยุดทันทีถ้าขั้นไหนพัง (แอปตัวเดิมยังรันอยู่จนถึงขั้นเปิดแอปใหม่):
+1. สำรองฐานข้อมูลไว้ที่ `/opt/gapv4/backups/<stage>-<วันเวลา>.sql.gz` (เก็บ 14 ไฟล์ล่าสุดต่อ stage) ตรวจว่า dump สมบูรณ์
+2. build image ใหม่ (หน้าเว็บ + backend)
+3. รัน migration (`node scripts/migrate.js deploy`)
+4. เปิดแอปตัวใหม่ แล้วรอ `/api/heartbeat` ตอบ 200 (ไม่เกิน 3 นาที) ถ้าไม่ผ่านจะแสดง log ของแอปบนหน้าจอ
+
+#### ย้อนกลับ (rollback)
+- **โค้ด**: revert PR ที่มีปัญหาบน GitHub แล้ว `git pull` และ deploy ใหม่
+- **ข้อมูล**: ถ้า migration หรือการแปลงรหัสผ่าน (bcrypt) ทำไปแล้ว ต้องย้อนฐานข้อมูลด้วย
+  ```bash
+  bash deploy/import-db.sh prod /opt/gapv4/backups/prod-<วันเวลา>.sql.gz
+  ```
+  (สคริปต์สำรองข้อมูลปัจจุบันไว้ให้ก่อนทับเสมอ)
+
+#### คำสั่งดูแลบน server
+```bash
+cd /opt/gapv4/app
+alias gapv4='docker compose -p gapv4 --env-file /opt/gapv4/env/stack.env -f deploy/docker-compose.yaml'
+gapv4 ps                          # สถานะทุก container (healthy = ปกติ)
+gapv4 logs -f --tail 100 app-prod # log ของ production
+gapv4 restart app-prod            # รีสตาร์ท production
+gapv4 --profile tools up -d phpmyadmin   # phpMyAdmin (ปิดด้วย: gapv4 stop phpmyadmin)
+# เปิดจากเครื่องตัวเอง: ssh -L 8335:127.0.0.1:8335 <user>@<server> แล้วเข้า http://localhost:8335
+```
+ข้อมูลถาวรอยู่ใน Docker volume `gapv4_prod-db`, `gapv4_prod-uploads` (รูปแนบคำแนะนำของหมอ), `gapv4_uat-db`, `gapv4_uat-uploads` ห้ามสั่ง `docker compose down -v` (ลบข้อมูลทั้งหมด)
+
+</details>
+
+### Deployment (Docker บน Windows)
+
+<details>
+<summary><strong>🪟 [คลิกเพื่อขยาย] วิธีติดตั้งและ Deploy Docker บน Windows (<code>deploy-windows.bat</code> / <code>test (1).bat</code>)</strong></summary>
+
+1. **สิ่งที่ต้องมี:** ติดตั้ง [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/) และเปิดใช้งานให้พร้อม
+2. **เตรียมโฟลเดอร์ไฟล์ env** (ค่าเริ่มต้น `GAPV4_HOME=D:\gapv4-docker` หากต้องการเปลี่ยนให้ `set GAPV4_HOME=...` ก่อนรัน):
+   - สร้างโฟลเดอร์ `D:\gapv4-docker\env\`
+   - สร้างไฟล์ `stack.env`, `prod.env`, `uat.env` ในโฟลเดอร์นั้น (ใช้โครงสร้างเดียวกับหัวข้อ Ubuntu ด้านบน)
+3. **คำสั่ง Deploy:**
+   - **ใช้ `deploy\deploy-windows.bat`**
+     ```bat
+     deploy\deploy-windows.bat prod            :: deploy production (ค่าเริ่มต้น)
+     deploy\deploy-windows.bat uat             :: deploy UAT
+     deploy\deploy-windows.bat rebuild         :: rebuild production แบบ --no-cache
+     deploy\deploy-windows.bat uat --no-cache  :: rebuild UAT แบบ --no-cache
+     deploy\deploy-windows.bat stop            :: หยุด container ทั้งหมด
+     ```
+   - **ใช้ `deploy\test (1).bat`** (ดับเบิลคลิกเพื่อเปิดเมนู Interactive ได้เลย หรือสั่งผ่าน CLI):
+     ```bat
+     deploy\test (1).bat prod                  :: deploy production
+     deploy\test (1).bat uat                   :: deploy UAT
+     deploy\test (1).bat importsql prod        :: import ไฟล์ .sql เข้า DB ของ prod (มีหน้าจอยืนยัน)
+     deploy\test (1).bat status                :: ดูสถานะ container
+     deploy\test (1).bat logs prod             :: ดู log ล่าสุดของ app-prod
+     deploy\test (1).bat stop                  :: หยุด container ทั้งหมด
+     ```
+4. **กรณีเปิดหน้าเว็บใน Docker แล้วเจอ 404** (แต่รันผ่าน `npm` เข้าได้): ดูวิธีแก้ใน [`deploy/DOCKER_DEPLOY_TROUBLESHOOTING.md`](deploy/DOCKER_DEPLOY_TROUBLESHOOTING.md)
+
+</details>
+
+### รันบนเครื่องแบบไม่ใช้ Docker (เครื่อง Windows เดิม)
+
+<details>
+<summary><strong>💻 [คลิกเพื่อขยาย] วิธีอัปเดตเวอร์ชันและย้าย MQTT บนเครื่อง Windows เดิม (ไม่ใช้ Docker)</strong></summary>
+
+   - อัปเดตเวอร์ชัน (ทำตามลำดับ)
       1. **สำรองฐานข้อมูลก่อน** (รหัสผ่านที่ถูกแปลงเป็น bcrypt แล้ว ย้อนกลับไปใช้โค้ดเก่าไม่ได้ ถ้าจะย้อนต้องย้อนฐานข้อมูลด้วย)
       2. `git pull`
       3. `npm install` (มีแพ็กเกจใหม่ เช่น `bcryptjs`, `mqtt` ถ้าไม่ติดตั้ง backend จะเปิดไม่ขึ้น: `Cannot find module`)
       4. `npm run migrate` (ปรับโครงสร้างฐานข้อมูล ดูสถานะด้วย `npm run migrate:status`)
-      5. build frontend ใหม่ ถ้ามีการแก้หน้าเว็บ แล้ว `npm run server-restart`
+      5. ถ้ามีการแก้หน้าเว็บ `npm run build` (ได้โฟลเดอร์ `build/`) แล้ว `npm run server-restart`
       6. เช็ก `/api/heartbeat` และ `/api/heartbeat/mqtt` ว่าตอบ `200`
 
    - ย้ายการรับข้อมูลเซนเซอร์จาก Python มาที่ backend (ทำครั้งเดียว)
       1. ใส่ `MQTT_ENABLED=true` ใน `.env` ของ production (UAT ไม่ต้องใส่)
       2. **ปิด `server/mqtt/mqtt_to_api.py`** ไม่งั้นข้อมูลเข้าซ้ำ 2 แถว
       3. รีสตาร์ท backend แล้วดู log ว่ามี `✅ MQTT connected` และมีข้อมูลใหม่ในตาราง `weather_greenhouse` / `weather_station`
+
+</details>
 
 ### Tool and Technical
    - Fontend
@@ -206,7 +313,7 @@
 **ตั้งค่าครั้งแรก:** กดปุ่ม copy มุมขวาบนของกล่องด้านล่าง (บน GitHub) แล้ววางเป็นไฟล์ `.env` ที่ root ของโปรเจกต์ จากนั้นแก้ค่าใน `<...>` เป็นค่าจริง
 
 <details>
-<summary><b>เทมเพลต .env (กดเพื่อเปิด)</b></summary>
+<summary><strong>📄 [คลิกเพื่อขยาย] เทมเพลตไฟล์ <code>.env</code></strong></summary>
 
 ```env
 # =====================================================================
@@ -377,6 +484,14 @@ MQTT_STALE_MINUTES=
 
 
 # ---------------------------------------------------------------------
+#  งานตามเวลา (cron)
+# ---------------------------------------------------------------------
+# [ไม่บังคับ] false = ไม่รันงานตามเวลา (แจ้งเตือนแผนการปลูก, แจ้งหมอ ฯลฯ)
+#   ตั้ง false ที่ UAT ไม่งั้นส่ง LINE เตือนผู้ใช้จริงซ้ำกับ production
+CRON_ENABLED=true
+
+
+# ---------------------------------------------------------------------
 #  การแจ้งเตือนและเครื่องมืออื่น
 # ---------------------------------------------------------------------
 # [ไม่บังคับ] Discord webhook สำหรับ sysmonitor/heartbeat.js
@@ -397,6 +512,9 @@ REACT_APP_UID_USER_TEST=
 หรือรัน `npm run init-env` ระบบจะถามค่าทีละตัวแล้วเขียน `.env` ให้ (ใช้ค่าตั้งต้นจาก `InitEnv/jsonEnv.example.json`)
 
 เมื่อเพิ่มตัวแปรใหม่ในโค้ด ให้แก้ **ทั้ง 3 ที่** ให้ตรงกัน: กล่องด้านบนนี้, `InitEnv/jsonEnv.example.json` และรายการคำอธิบายด้านล่าง (ห้ามใส่ค่าจริง)
+
+<details>
+<summary><strong>⚙️ [คลิกเพื่อขยาย] คำอธิบายตัวแปร Environment Variables</strong></summary>
 
 เอกสารส่วนนี้อธิบายถึงตัวแปร Environment Variables ในไฟล์ `.env` ที่จำเป็นสำหรับการรันระบบ
 
@@ -467,6 +585,9 @@ REACT_APP_UID_USER_TEST=
 * `/api/heartbeat/mqtt` : ต่อ TTN อยู่ และมีข้อมูลเข้าภายใน `MQTT_STALE_MINUTES` (`status` = `ok` / `stale` / `disconnected` / `disabled`)
 * `/admin`, `/doctor`, `/farmer/signup` : หน้าเว็บแต่ละส่วน
 
+#### งานตามเวลา (cron)
+* **`CRON_ENABLED`** (ไม่บังคับ) : `false` = ไม่รันงานตามเวลาทั้งหมด (`server/core/corn.js`) ค่าเริ่มต้นเปิด ตั้ง `false` ที่ UAT เสมอ ไม่งั้นส่ง LINE เตือนผู้ใช้จริงซ้ำกับ production
+
 #### การป้องกันการเดารหัสผ่าน (Login Rate Limit)
 ใช้กับ `/api/admin/auth`, `/api/doctor/auth` และ `/api/doctor/savePersonal` (`server/middleware/loginRateLimit.js`)
 * นับเฉพาะครั้งที่ใส่รหัสผ่านผิด ผู้ที่ login อยู่แล้ว (มี session) ไม่ถูกนับ
@@ -494,6 +615,8 @@ REACT_APP_UID_USER_TEST=
 #### ระบบ Testing & Debugging
 * **`REACT_APP_UID_USER_TEST`** : ใส่ LINE UID ของเกษตรกร เพื่อจำลองการล็อกอิน (ใช้ทดสอบตอน Dev แบบรันบน Local โดยไม่ต้องเปิดผ่านไลน์)
 * **`GENERATE_SOURCEMAP`** : ถ้าตั้งเป็น `false` จะไม่สร้างไฟล์ sourcemap ตอน build React **ควรตั้ง `false` ตอน build production** ไม่งั้นใครก็เปิดดูโค้ด React ต้นฉบับได้จาก DevTools
+
+</details>
 
 ### ความปลอดภัย (Security)
 #### การ login

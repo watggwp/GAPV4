@@ -192,7 +192,9 @@ module.exports = function appConfig(username, password, hostServer) {
         "http://localhost:3001",
         "http://localhost:3002",
         "http://localhost:3003",
-        "http://localhost:3004"
+        "http://localhost:3004",
+        // โดเมนของ URL_SERVER เอง (เช่น https://gapv4.online เมื่อใช้โดเมนเดียวบน Docker)
+        ...(() => { try { return [new URL(process.env.URL_SERVER).origin] } catch { return [] } })()
     ]
 
     // protocal websocket
