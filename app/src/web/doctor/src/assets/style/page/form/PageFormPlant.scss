@@ -1,3 +1,7 @@
+.main-content-wrapper:has(> .container-body-doctor > .data-list-content-page.form-page) > .header-bar {
+    margin-bottom: 0 !important; // Override the shared header's inline margin.
+}
+
 .data-list-content-page.form-page {
     display: flex;
     position: relative;

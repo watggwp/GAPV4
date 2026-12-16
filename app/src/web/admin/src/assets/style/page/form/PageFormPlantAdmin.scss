@@ -1,3 +1,7 @@
+.main-content-wrapper:has(> .container-body-admin .admin-form-plant) > .header-bar {
+    margin-bottom: 0 !important; // Override the shared header's inline margin.
+}
+
 // Admin FormPlant page – extends/overrides doctor's PageFormPlant styles
 // Import base doctor styles as reference (not imported directly to avoid collision)
 
