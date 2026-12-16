@@ -282,6 +282,11 @@
         min-height: 0;
         isolation: isolate;
 
+        &:not(.table-mode) {
+            margin-top: 0;
+            padding-top: calc(0.5em + 50px);
+        }
+
         .body-page-content {
             width: 100%;
             max-width: 100%;
