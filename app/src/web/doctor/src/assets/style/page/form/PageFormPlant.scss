@@ -397,7 +397,7 @@
     }
 
     .data-list-content {
-        margin-top: calc(0.5em + 50px);
+        margin-top: calc(0.5em + 46px);
         min-height: 0;
         width: 100%;
         max-width: 100%;
@@ -616,8 +616,7 @@
             .table-responsive {
                 width: 100%;
                 max-width: 100%;
-                overflow-x: hidden;
-                margin-top: 15px;
+                overflow: visible;
 
                 table {
                     width: 100%;
@@ -625,8 +624,14 @@
                     border-collapse: collapse;
                     background-color: white;
                     border-radius: 12px;
-                    overflow: hidden;
                     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+                    thead {
+                        position: sticky;
+                        top: 0;
+                        z-index: 1;
+                        background-color: #189D85;
+                    }
 
                     thead tr {
                         background-color: #189D85;
