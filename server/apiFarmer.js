@@ -868,7 +868,7 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
 
         // คำสั่ง SQL เพื่อดึงข้อมูล pest_name ทั้งหมด
         try {
-            const auth = await authCheck()
+            const auth = await authCheck(con, req)
         } catch (err) {
 
         }
@@ -894,7 +894,7 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
         console.log("Received formId:", formId);
 
         try {
-            const auth = await authCheck()
+            const auth = await authCheck(con, req)
         } catch (err) {
 
         }
