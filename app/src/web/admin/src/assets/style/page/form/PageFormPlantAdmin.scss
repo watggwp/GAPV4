@@ -1,3 +1,7 @@
+.main-content-wrapper:has(> .container-body-admin .admin-form-plant) > .header-bar {
+    margin-bottom: 0 !important; // Override the shared header's inline margin.
+}
+
 // Admin FormPlant page – extends/overrides doctor's PageFormPlant styles
 // Import base doctor styles as reference (not imported directly to avoid collision)
 
@@ -274,11 +278,17 @@
         height: 100%;
         overflow-y: auto;
         padding: 0px 1.5vw;
-        margin: calc(0.5em + 50px) 0 0.7vw;
+        margin: calc(0.5em + 46px) 0 0.7vw;
         min-height: 0;
-        isolation: isolate;
+
+        &:not(.table-mode) {
+            margin-top: 0;
+            padding-top: calc(0.5em + 50px);
+        }
 
         .body-page-content {
+            // Keep cards below the toolbar without trapping the footer's fixed dialogs.
+            isolation: isolate;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
@@ -481,8 +491,7 @@
             .table-responsive {
                 width: 100%;
                 max-width: 100%;
-                overflow-x: hidden;
-                margin-top: 15px;
+                overflow: visible;
 
                 table {
                     width: 100%;
@@ -490,8 +499,14 @@
                     border-collapse: collapse;
                     background-color: white;
                     border-radius: 12px;
-                    overflow: hidden;
                     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+                    thead {
+                        position: sticky;
+                        top: 0;
+                        z-index: 1;
+                        background-color: #189D85;
+                    }
 
                     thead tr {
                         background-color: #189D85;

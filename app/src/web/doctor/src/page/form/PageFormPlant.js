@@ -1008,8 +1008,8 @@ const ManageList = ({ Data, session, fetch, count, setCount, viewMode }) => {
                 {viewMode === "table" ? (
                     <>
 
-                        <div className="table-responsive" style={{ width: "100%", marginTop: "10px", padding: "0 10px" }}>
-                            <table style={{ width: "100%", borderCollapse: "collapse", backgroundColor: "white", borderRadius: "12px", overflow: "hidden", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", tableLayout: "fixed" }}>
+                        <div className="table-responsive">
+                            <table>
                                 <colgroup>
                                     <col style={{ width: "7%" }} />   {/* ชนิดพืช */}
                                     <col style={{ width: "10%" }} />   {/* ชื่อพืช */}

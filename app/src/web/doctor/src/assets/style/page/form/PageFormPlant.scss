@@ -1,3 +1,7 @@
+.main-content-wrapper:has(> .container-body-doctor > .data-list-content-page.form-page) > .header-bar {
+    margin-bottom: 0 !important; // Override the shared header's inline margin.
+}
+
 .data-list-content-page.form-page {
     display: flex;
     position: relative;
@@ -393,15 +397,21 @@
     }
 
     .data-list-content {
-        margin-top: calc(0.5em + 50px);
+        margin-top: calc(0.5em + 46px);
         min-height: 0;
-        isolation: isolate;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
         overflow-x: hidden;
 
+        &:not(.table-mode) {
+            margin-top: 0;
+            padding-top: calc(0.5em + 50px);
+        }
+
         .body-page-content {
+            // Keep cards below the toolbar without trapping the footer's fixed dialogs.
+            isolation: isolate;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
@@ -606,17 +616,25 @@
             .table-responsive {
                 width: 100%;
                 max-width: 100%;
-                overflow-x: hidden;
-                margin-top: 15px;
+                overflow: visible;
 
                 table {
                     width: 100%;
                     table-layout: fixed;
+                    font-family: var(--bs-body-font-family, system-ui, sans-serif);
+                    font-weight: var(--bs-body-font-weight, 400);
+                    line-height: var(--bs-body-line-height, 1.5);
                     border-collapse: collapse;
                     background-color: white;
                     border-radius: 12px;
-                    overflow: hidden;
                     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+                    thead {
+                        position: sticky;
+                        top: 0;
+                        z-index: 1;
+                        background-color: #189D85;
+                    }
 
                     thead tr {
                         background-color: #189D85;
