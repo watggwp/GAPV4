@@ -1375,6 +1375,7 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
                     };
 
                     const newFormId = new Date().getTime();
+                    const harvestDate = dateOrNull(data.dateOut);
                     con.query(`INSERT INTO formplant
                                 (  
                                     id, id_farm_house, name_plant, 
@@ -1399,7 +1400,7 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
                         newFormId, data.id_farmhouse, data.name_plant,
                         valueOrNull(data.generetion), dateOrNull(data.dateGlow), new Date(data.datePlant),
                         valueOrNull(data.posiW), valueOrNull(data.posiH),
-                        valueOrNull(data.qty), valueOrNull(data.area), valueOrNull(data.unit), dateOrNull(data.dateOut), valueOrNull(data.system),
+                        valueOrNull(data.qty), valueOrNull(data.area), valueOrNull(data.unit), harvestDate, valueOrNull(data.system),
                         valueOrNull(data.water), valueOrNull(data.waterStep),
                         valueOrNull(data.history), valueOrNull(data.insect), valueOrNull(data.qtyInsect),
                         valueOrNull(data.seft), valueOrNull(data.expectedYield), valueOrNull(data.defaultYield), valueOrNull(data.name_varieties)
@@ -1414,7 +1415,14 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
                         }
                         con.end();
                         try {
-                            sendNotifyToDoctor(auth.data.id_table, auth.data.station, `เกษตรกร ${auth.data.fullname} มีการเพิ่มแบบบันทึก`, DoctorNotify.NOTIFY_TYPE.FORM_NEW, newFormId);
+                            // Match isDataIncomplete in the doctor's PageFormPlant.js.
+                            const isIncomplete = [
+                                data.name_plant, data.generetion, data.datePlant, data.posiW,
+                                data.posiH, data.qty, data.area, data.unit, harvestDate,
+                                data.system, data.water, data.waterStep
+                            ].some(value => valueOrNull(value) === null || value === 0);
+                            const message = `เกษตรกร ${auth.data.fullname} มีการเพิ่มแบบฟอร์มใหม่${isIncomplete ? " รอตรวจสอบ" : ""}`;
+                            sendNotifyToDoctor(auth.data.id_table, auth.data.station, message, DoctorNotify.NOTIFY_TYPE.FORM_NEW, newFormId);
                         } catch (e) { console.log(e); }
                         res.send("insert");
                     });

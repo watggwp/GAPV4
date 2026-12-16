@@ -93,7 +93,7 @@ const GetLinkUrlOfSearch = async (valueLocation, auth) => {
 const DayJSX = ({ REF, DATE, TYPE = "full", TEXT = "", className = "" }) => {
     const [DateOut, setDATE] = useState("")
     const DayWeek = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์']
-    const Mount = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
+    const Mount = ["ม.ค", "ก.พ", "มี.ค", "เม.ย", "พ.ค", "มิ.ย", "ก.ค", "ส.ค", "ก.ย", "ต.ค", "พ.ย", "ธ.ค"]
 
     useEffect(() => {
         if (!DATE) {
@@ -168,7 +168,7 @@ const TimeJSX = ({ DATE, MAX = true }) => {
 
 const TimeDiff = ({ DATE, DivInput = true, textPresent = "" }) => {
     const [Time, setTime] = useState("")
-    const Mount = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
+    const Mount = ["ม.ค", "ก.พ", "มี.ค", "เม.ย", "พ.ค", "มิ.ย", "ก.ค", "ส.ค", "ก.ย", "ต.ค", "พ.ย", "ธ.ค"]
 
     useEffect(() => {
         // const clientTimezoneOffset = new Date().getTimezoneOffset();

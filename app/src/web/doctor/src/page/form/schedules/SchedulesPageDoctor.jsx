@@ -332,7 +332,7 @@ export default function SchedulesPopup({ id_form, onClose }) {
                                                     {/* แสนการแนะนำ */}
                                                     <div className="comparison-box plan-box" style={mismatches.length > 0 ? { borderTopColor: '#e11d48' } : {}}>
                                                         <div className="box-header" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                                            <span className="box-title-label plan-title-color" style={mismatches.length > 0 ? { color: '#e11d48' } : {}}>ตามแผนการปลูก</span>
+                                                            <span className="box-title-label plan-title-color" style={mismatches.length > 0 ? { color: '#e11d48' } : {}}>แผนการปลูก</span>
                                                             {(!row.left.isEmpty && row.left.repeatLabel) && (
                                                                 <span className="step-age-badge" style={{ fontSize: '12px', padding: '2px 8px' }}>
                                                                     {row.left.repeatLabel}
@@ -360,7 +360,7 @@ export default function SchedulesPopup({ id_form, onClose }) {
                                                     <div className={`comparison-box actual-box ${row.right.isEmpty ? "unrecorded" : ""}`} style={mismatches.length > 0 ? { borderTopColor: '#e11d48' } : {}}>
                                                         <div className="box-header">
                                                             <span className={`box-title-label ${row.right.isEmpty ? "unrecorded-title-color" : mismatches.length > 0 ? "destructive-title-color" : "actual-title-color"}`} style={mismatches.length > 0 ? { color: '#e11d48' } : {}}>
-                                                                {row.right.isEmpty ? "ยังไม่ได้บันทึกกิจกรรม" : `บันทึกปฏิบัติจริง (${row.right.repeatLabel || ""})`}
+                                                                {row.right.isEmpty ? "ยังไม่ได้บันทึก" : `บันทึกข้อมูล (${row.right.repeatLabel || ""})`}
                                                             </span>
                                                         </div>
                                                         {row.right.isEmpty ? (
@@ -400,7 +400,7 @@ export default function SchedulesPopup({ id_form, onClose }) {
                                                             <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                                                         </svg>
                                                         <span>
-                                                            {row.left.isEmpty ? "กิจกรรมนี้บันทึกอยู่นอกเหนือแผนการปลูกที่แนะนำ (ไม่ตรงตามแผน)" : "ข้อมูลบันทึกจริงไม่ตรงกับแผนการปลูกที่แนะนำ (ไม่เป็นไปตามแผน)"}
+                                                            {row.left.isEmpty ? "กิจกรรมนอกเหนือแผนการปลูก" : "บันทึกไม่ตรงแผนการปลูก"}
                                                         </span>
                                                     </div>
                                                 )}
@@ -410,7 +410,7 @@ export default function SchedulesPopup({ id_form, onClose }) {
                                 </div>
                             ) : (
                                 <div style={{ textAlign: 'center', backgroundColor: '#f1f5f9', padding: '32px', borderRadius: '8px', color: '#64748b', fontSize: '16px', border: '1px dashed #cbd5e1', margin: '20px 0' }}>
-                                    ยังไม่มีแผนการปลูกหรือข้อมูลบันทึกในระบบ
+                                    ยังไม่มีข้อมูล
                                 </div>
                             )}
 
