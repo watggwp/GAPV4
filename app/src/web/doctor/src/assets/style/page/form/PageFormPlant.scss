@@ -393,7 +393,9 @@
     }
 
     .data-list-content {
-        margin-top: 15px;
+        margin-top: calc(0.5em + 50px);
+        min-height: 0;
+        isolation: isolate;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -403,7 +405,7 @@
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
-            padding: 45px 0px 10px 0px;
+            padding: 0 0 10px;
             text-align: center;
 
             .list-some-data-on-page[status="0"] {

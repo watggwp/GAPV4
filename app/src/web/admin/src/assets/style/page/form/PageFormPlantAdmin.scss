@@ -274,14 +274,15 @@
         height: 100%;
         overflow-y: auto;
         padding: 0px 1.5vw;
-        margin: 1.5vw 0px;
-        margin-bottom: 0.7vw;
+        margin: calc(0.5em + 50px) 0 0.7vw;
+        min-height: 0;
+        isolation: isolate;
 
         .body-page-content {
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
-            padding: 45px 0px 10px 0px;
+            padding: 0 0 10px;
             text-align: center;
 
             .list-some-data-on-page[status="0"] {

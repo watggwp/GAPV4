@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "mode": "standalone",
+  "ir": null,
+  "map": null,
+  "inputs": {
+    "graphSha256": "1b90052be2ce0a049ef90b76f8dbbed5931031f640133fa6d82d4890a6c1c538",
+    "findingsSha256": "2897ce96e47eb287a5b0de0e587534fd818d42be91c7531f85f330d2dd41991c"
+  },
+  "run": {
+    "locale": "en",
+    "openAnalysis": true,
+    "resume": {
+      "command": "node C:\\Users\\hp\\.codex\\skills\\archify\\bin\\archify.mjs start C:\\Project\\GAPV4 --out C:\\Project\\GAPV4\\.archify\\architecture-gapv4-20261216-152908\\code --locale en --language ts --baseline C:\\Project\\GAPV4\\.archify\\architecture-gapv4-20261216-152908\\code\\baseline.json --quality standard",
+      "shell": "cmd.exe"
+    },
+    "suppressed": [],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**/*.java",
+      "**/coverage/**",
+      "**/*.d.ts",
+      "**/venv/**",
+      "**/venv-*/**",
+      "**/.venv/**",
+      "**/site-packages/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.git/**",
+      "**/_archive/**"
+    ],
+    "otherLanguages": [
+      {
+        "adapter": "py",
+        "files": 2
+      }
+    ],
+    "boundaries": null
+  }
+}

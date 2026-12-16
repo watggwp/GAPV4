@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "GAPV4 • ระบบจัดการแปลงปลูกและข้อมูลโรงเรือน",
+    "locale": "th",
+    "output": ".archify/architecture-gapv4-20261216-152908/gapv4.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/watggwp/GAPV4.git",
+      "revision": "8214b6d5f063eebca53d24d719ad5178c0aabdee"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "farmer",
+      "type": "frontend",
+      "label": "เกษตรกร",
+      "sublabel": "บันทึกปุ๋ยและสารเคมี",
+      "explanation": "หน้าบันทึกสารเคมีตรวจชื่อศัตรูพืชที่เลือกก่อนส่งฟอร์มไปยัง /api/farmer/factor/insert",
+      "sources": [
+        {
+          "path": "app/src/web/farmer/src/content/Factor/InsertFactor.js",
+          "line": 329,
+          "end_line": 362
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "type": "frontend",
+      "label": "เจ้าหน้าที่",
+      "sublabel": "ติดตามแปลงปลูก",
+      "explanation": "หน้ารายการเรียก /api/doctor/form/list โดยเซิร์ฟเวอร์อ่านบัญชีเจ้าหน้าที่จากเซสชัน",
+      "sources": [
+        {
+          "path": "app/src/web/doctor/src/page/form/PageFormPlant.js",
+          "line": 657,
+          "end_line": 662
+        },
+        {
+          "path": "server/apiDoctor.js",
+          "line": 2898,
+          "end_line": 2900
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "type": "frontend",
+      "label": "ผู้ดูแลระบบ",
+      "sublabel": "ค้นหาและส่งออกรายงาน",
+      "explanation": "หน้าผู้ดูแลเรียก API แยกจากเจ้าหน้าที่ ทั้งรายการแปลงและการส่งออก",
+      "sources": [
+        {
+          "path": "app/src/web/admin/src/page/form/PageFormPlantAdmin.js",
+          "line": 668,
+          "end_line": 678
+        },
+        {
+          "path": "app/src/web/admin/src/page/form/PageFormPlantAdmin.js",
+          "line": 225
+        },
+        {
+          "path": "server/apiAdmin.js",
+          "line": 524,
+          "end_line": 526
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "type": "backend",
+      "label": "Node.js · Express",
+      "sublabel": "เว็บและ API ตามบทบาท",
+      "explanation": "Express ให้บริการไฟล์เว็บทั้งสามชุดและลงทะเบียนโมดูล API ในแอปเดียวกัน การเพิ่มปัจจัยการผลิตตรวจเซสชัน สิทธิ์ในโรงเรือน และสถานะฟอร์ม 0 หรือ 1 ก่อนบันทึก",
+      "sources": [
+        {
+          "path": "server/configExpress.js",
+          "line": 323,
+          "end_line": 366
+        },
+        {
+          "path": "server/apiFarmer.js",
+          "line": 2470,
+          "end_line": 2490
+        },
+        {
+          "path": "server/appRun.js",
+          "line": 7,
+          "end_line": 15
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "MySQL",
+      "sublabel": "แปลง • การใช้สาร • เซนเซอร์",
+      "explanation": "เมื่อเพิ่มสารเคมี ระบบค้นหา pest_id จากชื่อที่เลือกและเขียนลง formchemical ส่วนข้อมูลสภาพอากาศโรงเรือนเขียนลง weather_greenhouse",
+      "sources": [
+        {
+          "path": "server/configExpress.js",
+          "line": 16,
+          "end_line": 19
+        },
+        {
+          "path": "server/apiFarmer.js",
+          "line": 2491,
+          "end_line": 2568
+        },
+        {
+          "path": "server/apiWeatherGreenhouse.js",
+          "line": 256,
+          "end_line": 281
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "type": "security",
+      "label": "เซสชันผู้ใช้",
+      "sublabel": "express-session",
+      "explanation": "คำขอ HTTP และการเชื่อมต่อ Socket.IO ใช้ middleware เซสชันร่วมกัน โดยเก็บเซสชันใน MySQL",
+      "sources": [
+        {
+          "path": "server/configExpress.js",
+          "line": 102,
+          "end_line": 117
+        },
+        {
+          "path": "server/configExpress.js",
+          "line": 169,
+          "end_line": 201
+        },
+        {
+          "path": "server/webSocket.js",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "socket",
+      "type": "backend",
+      "label": "Socket.IO",
+      "sublabel": "สถานะออนไลน์",
+      "explanation": "เมื่อบัญชีเชื่อมต่อและมีรหัสผู้ใช้ ระบบส่ง update-online ไปยังห้อง admin:doctor:list",
+      "sources": [
+        {
+          "path": "server/webSocket.js",
+          "line": 7,
+          "end_line": 15
+        },
+        {
+          "path": "server/webSocket.js",
+          "line": 22,
+          "end_line": 48
+        },
+        {
+          "path": "app/src/SocketIO.jsx",
+          "line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "type": "external",
+      "label": "LINE Messaging",
+      "sublabel": "ข้อความและรูปภาพ",
+      "explanation": "รับเหตุการณ์ที่ /messageAPI และใช้ replyToken ตอบกลับผ่าน RoyalGapLine",
+      "sources": [
+        {
+          "path": "server/apiMessaging.js",
+          "line": 15
+        },
+        {
+          "path": "server/apiMessaging.js",
+          "line": 360,
+          "end_line": 362
+        },
+        {
+          "path": "server/configExpress.js",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "id": "broker",
+      "type": "messagebus",
+      "label": "MQTT Broker",
+      "sublabel": "ข้อมูลจากอุปกรณ์ TTN",
+      "explanation": "ใช้ broker และ topic ตามการตั้งค่า TTN_SENSOR_BROKER และ TTN_SENSOR_TOPIC",
+      "sources": [
+        {
+          "path": "server/mqtt/mqttBridge.js",
+          "line": 77,
+          "end_line": 86
+        },
+        {
+          "path": "server/mqtt/mqttBridge.js",
+          "line": 100,
+          "end_line": 113
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "backend",
+      "label": "MQTT Bridge",
+      "sublabel": "MQTT_ENABLED=true",
+      "explanation": "ทำงานในโปรเซสเซิร์ฟเวอร์เมื่อเปิดใช้งานและมีการตั้งค่าครบ แปลงข้อมูลตาม device_id แล้วส่ง JSON ไปยัง API ที่กำหนดสำหรับอุปกรณ์ เช่น /api/sensor/weather-greenhouse",
+      "sources": [
+        {
+          "path": "server/appRun.js",
+          "line": 11,
+          "end_line": 15
+        },
+        {
+          "path": "server/mqtt/mqttBridge.js",
+          "line": 58,
+          "end_line": 150
+        },
+        {
+          "path": "server/mqtt/device_config.json",
+          "line": 3
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "farmer-web",
+      "from": "farmer",
+      "to": "web",
+      "label": "POST /api/farmer/factor/insert",
+      "variant": "emphasis"
+    },
+    {
+      "id": "doctor-web",
+      "from": "doctor",
+      "to": "web",
+      "label": "POST /api/doctor/form/list"
+    },
+    {
+      "id": "admin-web",
+      "from": "admin",
+      "to": "web",
+      "label": "POST /api/admin/form/export"
+    },
+    {
+      "id": "web-db",
+      "from": "web",
+      "to": "db",
+      "label": "SQL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "web-session",
+      "from": "web",
+      "to": "session",
+      "label": "HTTP",
+      "variant": "security"
+    },
+    {
+      "id": "socket-session",
+      "from": "socket",
+      "to": "session",
+      "label": "ใช้เซสชัน",
+      "variant": "security"
+    },
+    {
+      "id": "session-db",
+      "from": "session",
+      "to": "db",
+      "label": "เก็บเซสชัน"
+    },
+    {
+      "id": "line-web",
+      "from": "line",
+      "to": "web",
+      "label": "POST /messageAPI"
+    },
+    {
+      "id": "broker-bridge",
+      "from": "broker",
+      "to": "bridge",
+      "label": "MQTT"
+    },
+    {
+      "id": "bridge-web",
+      "from": "bridge",
+      "to": "web",
+      "label": "POST JSON"
+    }
+  ]
+}

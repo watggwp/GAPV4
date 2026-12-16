@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9fdfd6c7-c112-4932-bc1b-0d05b536a5e7",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Project\\GAPV4\\.archify\\architecture-gapv4-20261216-152908\\candidate.json",
+  "output": "C:\\Project\\GAPV4\\.archify\\architecture-gapv4-20261216-152908\\gapv4.html",
+  "specification": {
+    "sha256": "acc2b39934f8fe0b63b312671d83e33f81eb9dada390501b0e22241b76325f5e",
+    "bytes": 9232
+  },
+  "artifact": {
+    "sha256": "29ce57617f93a90ae3e335a513c17b6a7e5e501f5b55a0ea829b1157f38a3071",
+    "bytes": 990430
+  }
+}
