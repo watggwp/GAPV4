@@ -2488,6 +2488,33 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
                             if (result[0]) {
                                 if (result[0].state_status == 0 || result[0].state_status == 1) {
                                     let data = req.body;
+                                    let pestType;
+                                    if (data.type_request === 'c') {
+                                        const pestName = typeof data.insect === 'string' ? data.insect.trim() : '';
+                                        if (!pestName) {
+                                            con.end();
+                                            return res.send('error');
+                                        }
+                                        try {
+                                            const pests = await new Promise((resolve, reject) => {
+                                                con.query('SELECT pest_id, type_pest FROM pests WHERE pest_name = ? LIMIT 2', [pestName], (err, rows) => {
+                                                    if (err) return reject(err);
+                                                    resolve(rows);
+                                                });
+                                            });
+                                            if (pests.length !== 1 || pests[0].pest_id == null) {
+                                                con.end();
+                                                return res.send('error');
+                                            }
+                                            data = { ...data, insect: pestName, pest_id: pests[0].pest_id };
+                                            pestType = pests[0].type_pest || 'ศัตรูพืช/โรคพืช';
+                                        } catch (err) {
+                                            console.error('Error fetching pest:', err);
+                                            con.end();
+                                            return res.send('error');
+                                        }
+                                    }
+
                                     const sql =
                                         data.type_request === 'z'
                                             ? `INSERT INTO formfertilizer 
@@ -2495,8 +2522,8 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
                                                 VALUES (?, ?, ?, ?, ?, ?, ?);`
                                             : data.type_request === 'c'
                                                 ? `INSERT INTO formchemical 
-                                                    (id_plant, name, formula_name, insect, use_is, rate, volume, source, date_safe, date)
-                                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`
+                                                    (id_plant, name, formula_name, insect, pest_id, use_is, rate, volume, source, date_safe, date)
+                                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`
                                                 : '';
 
                                     const ArrayData =
@@ -2508,6 +2535,7 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
                                                     data.name,
                                                     data.formula_name,
                                                     data.insect,
+                                                    data.pest_id,
                                                     data.use,
                                                     data.rate,
                                                     data.volume,
@@ -2522,14 +2550,6 @@ module.exports = function apiFarmer(app, Database, pool = new ConnentPool(), dbp
                                     if (data.type_request === 'c') {
                                         try {
                                             const pestChemicalRelationValid = await checkPestChemicalRelation(data.insect, data.name, data.id_plant, con);
-                                            // ดึงประเภทศัตรูพืชจากฐานข้อมูล
-                                            const [pestTypeResult] = await new Promise((resolve, reject) => {
-                                                con.query(`SELECT type_pest FROM pests WHERE pest_name = ?`, [data.insect], (err, result) => {
-                                                    if (err) return reject(err);
-                                                    resolve(result);
-                                                });
-                                            });
-                                            const pestType = pestTypeResult?.type_pest || 'ศัตรูพืช/โรคพืช';
                                             if (!pestChemicalRelationValid) {
                                                 notificationMessage = `เกษตรกร ${auth.data.fullname}\nมีการเพิ่มสารเคมี "${data.name}"\nที่ฟอร์มไอดี ${data.id_plant}\n\nสารเคมีไม่ตรงกับ${pestType} "${data.insect}"`;
 
