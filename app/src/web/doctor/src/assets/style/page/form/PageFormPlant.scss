@@ -399,7 +399,6 @@
     .data-list-content {
         margin-top: calc(0.5em + 50px);
         min-height: 0;
-        isolation: isolate;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -411,6 +410,8 @@
         }
 
         .body-page-content {
+            // Keep cards below the toolbar without trapping the footer's fixed dialogs.
+            isolation: isolate;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;

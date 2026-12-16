@@ -280,7 +280,6 @@
         padding: 0px 1.5vw;
         margin: calc(0.5em + 50px) 0 0.7vw;
         min-height: 0;
-        isolation: isolate;
 
         &:not(.table-mode) {
             margin-top: 0;
@@ -288,6 +287,8 @@
         }
 
         .body-page-content {
+            // Keep cards below the toolbar without trapping the footer's fixed dialogs.
+            isolation: isolate;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
