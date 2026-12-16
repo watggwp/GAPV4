@@ -621,6 +621,9 @@
                 table {
                     width: 100%;
                     table-layout: fixed;
+                    font-family: var(--bs-body-font-family, system-ui, sans-serif);
+                    font-weight: var(--bs-body-font-weight, 400);
+                    line-height: var(--bs-body-line-height, 1.5);
                     border-collapse: collapse;
                     background-color: white;
                     border-radius: 12px;
