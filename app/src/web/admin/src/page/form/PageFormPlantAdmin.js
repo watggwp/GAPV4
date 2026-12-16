@@ -776,11 +776,11 @@ const ManageListAdmin = ({ Data, session, fetch, count, setCount, viewMode, tota
                     >
                         {(() => {
                             const tags = [];
-                            if (isIncomplete) tags.push({ label: "ข้อมูลพื้นฐานยังไม่ครบ", cls: "incomplete" });
+                            if (isIncomplete) tags.push({ label: "ข้อมูลไม่ครบ", cls: "incomplete" });
                             if (showHarvest) {
                                 let harvestText = null;
                                 if (DateHarvestDiff < 0) {
-                                    harvestText = `เลยกำหนดเก็บเกี่ยว ${Math.abs(DateHarvestDiff)} วัน`;
+                                    harvestText = `เลยกำหนด ${Math.abs(DateHarvestDiff)} วัน`;
                                 } else if (DateHarvestDiff === 0) {
                                     harvestText = "ครบกำหนดเก็บเกี่ยว";
                                 } else if (DateHarvestDiff <= 7) {
@@ -863,17 +863,17 @@ const ManageListAdmin = ({ Data, session, fetch, count, setCount, viewMode, tota
                             <table style={{ width: "100%", borderCollapse: "collapse", backgroundColor: "white", borderRadius: "12px", overflow: "hidden", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", tableLayout: "fixed" }}>
                                 <colgroup>
                                     <col style={{ width: "7%" }} />   {/* ชนิดพืช */}
-                                    <col style={{ width: "8%" }} />   {/* ชื่อพืช */}
+                                    <col style={{ width: "10%" }} />   {/* ชื่อพืช */}
                                     <col style={{ width: "4%" }} />   {/* รุ่น */}
-                                    <col style={{ width: "15%" }} />  {/* วันที่ปลูก */}
+                                    <col style={{ width: "9%" }} />  {/* วันที่ปลูก */}
                                     <col style={{ width: "6%" }} />   {/* จำนวนต้น */}
                                     <col style={{ width: "8%" }} />   {/* รูปแบบการปลูก */}
                                     <col style={{ width: "5%" }} />   {/* ปุ๋ย */}
                                     <col style={{ width: "5%" }} />   {/* สารเคมี */}
                                     <col style={{ width: "7%" }} />   {/* ศัตรูพืช */}
                                     <col style={{ width: "10%" }} />  {/* ชื่อเกษตรกร */}
-                                    <col style={{ width: "13%" }} />  {/* หมายเหตุ */}
-                                    <col style={{ width: "12%" }} />  {/* จัดการ */}
+                                    <col style={{ width: "10%" }} />  {/* หมายเหตุ */}
+                                    <col style={{ width: "10%" }} />  {/* จัดการ */}
                                 </colgroup>
                                 <thead>
                                     <tr style={{ backgroundColor: "#189D85", color: "white", textAlign: "center" }}>
@@ -902,11 +902,11 @@ const ManageListAdmin = ({ Data, session, fetch, count, setCount, viewMode, tota
                                         const showHarvest = item.state_status == 0 && item.date_harvest && !isNaN(DateHarvestDiff);
 
                                         const tags = [];
-                                        if (isIncomplete) tags.push({ label: "ข้อมูลพื้นฐานยังไม่ครบ", cls: "incomplete" });
+                                        if (isIncomplete) tags.push({ label: "ข้อมูลไม่ครบ", cls: "incomplete" });
                                         if (showHarvest) {
                                             let harvestText = null;
                                             if (DateHarvestDiff < 0) {
-                                                harvestText = `เลยกำหนดเก็บเกี่ยว ${Math.abs(DateHarvestDiff)} วัน`;
+                                                harvestText = `เลยกำหนด ${Math.abs(DateHarvestDiff)} วัน`;
                                             } else if (DateHarvestDiff === 0) {
                                                 harvestText = "ครบกำหนดเก็บเกี่ยว";
                                             } else if (DateHarvestDiff <= 7) {
