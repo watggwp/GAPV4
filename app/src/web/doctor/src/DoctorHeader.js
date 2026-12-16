@@ -13,6 +13,13 @@ import './assets/style/page/form/PageFormPlant.scss';
 const isScheduleNotify = (val) => (val.type === 1 || val.type === 2) && val.ref_id
 const isClickableNotify = (val) => Boolean(isScheduleNotify(val) || notifyPath(val))
 
+const renderNotifyText = ({ type, notify }) => {
+    const status = "รอตรวจสอบ"
+    if (Number(type) !== 4 || typeof notify !== "string" || !notify.endsWith(" " + status)) return notify
+
+    return <>{notify.slice(0, -status.length)}<span style={{ color: "#D32F2F" }}>{status}</span></>
+}
+
 const DoctorHeader = ({ setMain, socket, setSession, isSidebarCollapsed, pageTitle, toggleSidebar }) => {
     const { profile } = useContext(DoctorContext);
 
@@ -239,7 +246,7 @@ const DoctorHeader = ({ setMain, socket, setSession, isSidebarCollapsed, pageTit
                             <NotifyAvatar val={toastNotify} />
                             <div className="toast-body">
                                 <span className="toast-label">{meta.label}</span>
-                                <span className="toast-text">{toastNotify.notify}</span>
+                                <span className="toast-text">{renderNotifyText(toastNotify)}</span>
                             </div>
                             <button type="button" className="toast-close" aria-label="ปิด"
                                 onClick={(e) => { e.stopPropagation(); dismiss(); }}>×</button>
@@ -398,7 +405,7 @@ const Notification = ({ setShow, setContent, dataNotification, FetchNotifyData, 
                                                         <span className="notify-type" notify="">{meta.label}</span>
                                                         <span className="date" notify=""><TimeDiff DATE={val.date} DivInput={false} /></span>
                                                     </div>
-                                                    <div className="subject" notify="">{val.notify}</div>
+                                                    <div className="subject" notify="">{renderNotifyText(val)}</div>
                                                 </div>
                                                 {isUnread(val) ? <span className="unread-dot" aria-label="ยังไม่อ่าน" notify=""></span> : null}
                                             </div>
