@@ -1,0 +1,2227 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "8214b6d5f063eebca53d24d719ad5178c0aabdee",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/watggwp/GAPV4.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "83d11ad00627c04d0639343a7083606af8b6f9f778190eaee1edb0de022384b7"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": [],
+    "typescript": "nested-source-roots-v2"
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "api",
+      "label": "API",
+      "path": "API",
+      "files": 1,
+      "loc": 282,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "API/api_line_gap.js"
+      ]
+    },
+    {
+      "id": "app-src",
+      "label": "app/src",
+      "path": "app/src",
+      "files": 3,
+      "loc": 114,
+      "fanIn": 10,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "app/src/env.js",
+        "app/src/ThemeProvider.jsx",
+        "app/src/SocketIO.jsx"
+      ]
+    },
+    {
+      "id": "app-src-assets",
+      "label": "app/src/assets",
+      "path": "app/src/assets",
+      "files": 45,
+      "loc": 7301,
+      "fanIn": 14,
+      "fanOut": 1,
+      "instability": 0.067,
+      "entry": [
+        "app/src/assets/js/moduleClient.js",
+        "app/src/assets/js/module.js",
+        "app/src/assets/js/requestAPI.jsx"
+      ]
+    },
+    {
+      "id": "app-src-web",
+      "label": "app/src/web",
+      "path": "app/src/web",
+      "files": 4,
+      "loc": 281,
+      "fanIn": 0,
+      "fanOut": 9,
+      "instability": 1,
+      "entry": [
+        "app/src/web/admin/index.js",
+        "app/src/web/doctor/index.js",
+        "app/src/web/farmer/index.js"
+      ]
+    },
+    {
+      "id": "app-src-web-admin-src",
+      "label": "app/src/web/admin/src",
+      "path": "app/src/web/admin/src",
+      "files": 8,
+      "loc": 1738,
+      "fanIn": 4,
+      "fanOut": 3,
+      "instability": 0.429,
+      "entry": [
+        "app/src/web/admin/src/Admin.js",
+        "app/src/web/admin/src/sesionOut.js",
+        "app/src/web/admin/src/main.js"
+      ]
+    },
+    {
+      "id": "app-src-web-admin-src-backup",
+      "label": "app/src/web/admin/src/backup",
+      "path": "app/src/web/admin/src/backup",
+      "files": 6,
+      "loc": 1316,
+      "fanIn": 0,
+      "fanOut": 2,
+      "instability": 1,
+      "entry": [
+        "app/src/web/admin/src/backup/Admin.js",
+        "app/src/web/admin/src/backup/Feedback.js",
+        "app/src/web/admin/src/backup/listAdmin.js"
+      ]
+    },
+    {
+      "id": "app-src-web-admin-src-navtop",
+      "label": "app/src/web/admin/src/navTop",
+      "path": "app/src/web/admin/src/navTop",
+      "files": 1,
+      "loc": 238,
+      "fanIn": 0,
+      "fanOut": 4,
+      "instability": 1,
+      "entry": [
+        "app/src/web/admin/src/navTop/desktop.js"
+      ]
+    },
+    {
+      "id": "app-src-web-admin-src-page",
+      "label": "app/src/web/admin/src/page",
+      "path": "app/src/web/admin/src/page",
+      "files": 36,
+      "loc": 11964,
+      "fanIn": 2,
+      "fanOut": 3,
+      "instability": 0.6,
+      "entry": [
+        "app/src/web/admin/src/page/PageTemplate.js",
+        "app/src/web/admin/src/page/form/PageFormPlantAdmin.js",
+        "app/src/web/admin/src/page/profile/Profile.js"
+      ]
+    },
+    {
+      "id": "app-src-web-doctor-src",
+      "label": "app/src/web/doctor/src",
+      "path": "app/src/web/doctor/src",
+      "files": 11,
+      "loc": 2702,
+      "fanIn": 4,
+      "fanOut": 3,
+      "instability": 0.429,
+      "entry": [
+        "app/src/web/doctor/src/Doctor.js",
+        "app/src/web/doctor/src/Login.js",
+        "app/src/web/doctor/src/sesionOut.js"
+      ]
+    },
+    {
+      "id": "app-src-web-doctor-src-backup",
+      "label": "app/src/web/doctor/src/backup",
+      "path": "app/src/web/doctor/src/backup",
+      "files": 8,
+      "loc": 696,
+      "fanIn": 0,
+      "fanOut": 2,
+      "instability": 1,
+      "entry": [
+        "app/src/web/doctor/src/backup/DetailDoctor.js",
+        "app/src/web/doctor/src/backup/DetailFarmer.js",
+        "app/src/web/doctor/src/backup/FormFarm.js"
+      ]
+    },
+    {
+      "id": "app-src-web-doctor-src-navtop",
+      "label": "app/src/web/doctor/src/navTop",
+      "path": "app/src/web/doctor/src/navTop",
+      "files": 1,
+      "loc": 441,
+      "fanIn": 0,
+      "fanOut": 4,
+      "instability": 1,
+      "entry": [
+        "app/src/web/doctor/src/navTop/desktop.js"
+      ]
+    },
+    {
+      "id": "app-src-web-doctor-src-page",
+      "label": "app/src/web/doctor/src/page",
+      "path": "app/src/web/doctor/src/page",
+      "files": 35,
+      "loc": 12422,
+      "fanIn": 2,
+      "fanOut": 3,
+      "instability": 0.6,
+      "entry": [
+        "app/src/web/doctor/src/page/station/index.jsx",
+        "app/src/web/doctor/src/page/data/PageData.js",
+        "app/src/web/doctor/src/page/farmer/PageFarmer.js"
+      ]
+    },
+    {
+      "id": "app-src-web-farmer-src",
+      "label": "app/src/web/farmer/src",
+      "path": "app/src/web/farmer/src",
+      "files": 4,
+      "loc": 354,
+      "fanIn": 4,
+      "fanOut": 1,
+      "instability": 0.2,
+      "entry": [
+        "app/src/web/farmer/src/method.js",
+        "app/src/web/farmer/src/main.js",
+        "app/src/web/farmer/src/PopupAlert.js"
+      ]
+    },
+    {
+      "id": "app-src-web-farmer-src-content",
+      "label": "app/src/web/farmer/src/content",
+      "path": "app/src/web/farmer/src/content",
+      "files": 33,
+      "loc": 10091,
+      "fanIn": 1,
+      "fanOut": 3,
+      "instability": 0.75,
+      "entry": [
+        "app/src/web/farmer/src/content/Gaps/index.jsx",
+        "app/src/web/farmer/src/content/PDF/index.jsx",
+        "app/src/web/farmer/src/content/Pump/index.jsx"
+      ]
+    },
+    {
+      "id": "app-src-web-farmer-src-housefile",
+      "label": "app/src/web/farmer/src/houseFile",
+      "path": "app/src/web/farmer/src/houseFile",
+      "files": 1,
+      "loc": 388,
+      "fanIn": 1,
+      "fanOut": 2,
+      "instability": 0.667,
+      "entry": [
+        "app/src/web/farmer/src/houseFile/House.js"
+      ]
+    },
+    {
+      "id": "app-src-web-farmer-src-houselist",
+      "label": "app/src/web/farmer/src/HouseList",
+      "path": "app/src/web/farmer/src/HouseList",
+      "files": 3,
+      "loc": 370,
+      "fanIn": 1,
+      "fanOut": 2,
+      "instability": 0.667,
+      "entry": [
+        "app/src/web/farmer/src/HouseList/index.jsx",
+        "app/src/web/farmer/src/HouseList/setup/index.jsx",
+        "app/src/web/farmer/src/HouseList/houses.jsx"
+      ]
+    },
+    {
+      "id": "app-src-web-farmer-src-singupfile",
+      "label": "app/src/web/farmer/src/singupFile",
+      "path": "app/src/web/farmer/src/singupFile",
+      "files": 1,
+      "loc": 999,
+      "fanIn": 1,
+      "fanOut": 2,
+      "instability": 0.667,
+      "entry": [
+        "app/src/web/farmer/src/singupFile/Signup.js"
+      ]
+    },
+    {
+      "id": "app-src-web-farmer-src-weather-station",
+      "label": "app/src/web/farmer/src/weather-station",
+      "path": "app/src/web/farmer/src/weather-station",
+      "files": 1,
+      "loc": 70,
+      "fanIn": 1,
+      "fanOut": 1,
+      "instability": 0.5,
+      "entry": [
+        "app/src/web/farmer/src/weather-station/index.jsx"
+      ]
+    },
+    {
+      "id": "config",
+      "label": "config",
+      "path": "config",
+      "files": 6,
+      "loc": 1293,
+      "fanIn": 1,
+      "fanOut": 1,
+      "instability": 0.5,
+      "entry": [
+        "config/env.js",
+        "config/paths.js",
+        "config/webpack.config.js"
+      ]
+    },
+    {
+      "id": "config-jest",
+      "label": "config/jest",
+      "path": "config/jest",
+      "files": 3,
+      "loc": 83,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "config/jest/babelTransform.js",
+        "config/jest/cssTransform.js",
+        "config/jest/fileTransform.js"
+      ]
+    },
+    {
+      "id": "config-webpack",
+      "label": "config/webpack",
+      "path": "config/webpack",
+      "files": 1,
+      "loc": 9,
+      "fanIn": 1,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "config/webpack/persistentCache/createEnvironmentHash.js"
+      ]
+    },
+    {
+      "id": "createrichmenu_in_messapi",
+      "label": "createRichMENU_IN_MessAPI",
+      "path": "createRichMENU_IN_MessAPI",
+      "files": 1,
+      "loc": 404,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "createRichMENU_IN_MessAPI/richMenu.js"
+      ]
+    },
+    {
+      "id": "github-modernize",
+      "label": ".github/modernize",
+      "path": ".github/modernize",
+      "files": 1,
+      "loc": 481,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs"
+      ]
+    },
+    {
+      "id": "initenv",
+      "label": "InitEnv",
+      "path": "InitEnv",
+      "files": 1,
+      "loc": 65,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "InitEnv/setupEnv.js"
+      ]
+    },
+    {
+      "id": "scripts",
+      "label": "scripts",
+      "path": "scripts",
+      "files": 4,
+      "loc": 513,
+      "fanIn": 0,
+      "fanOut": 1,
+      "instability": 1,
+      "entry": [
+        "scripts/build.js",
+        "scripts/migrate.js",
+        "scripts/start.js"
+      ]
+    },
+    {
+      "id": "server",
+      "label": "server",
+      "path": "server",
+      "files": 23,
+      "loc": 19306,
+      "fanIn": 3,
+      "fanOut": 4,
+      "instability": 0.571,
+      "entry": [
+        "server/connectPool.js",
+        "server/configLine.js",
+        "server/apiAddDevice.js"
+      ]
+    },
+    {
+      "id": "server-core",
+      "label": "server/core",
+      "path": "server/core",
+      "files": 16,
+      "loc": 1796,
+      "fanIn": 3,
+      "fanOut": 1,
+      "instability": 0.25,
+      "entry": [
+        "server/core/authorize.js",
+        "server/core/env.js",
+        "server/core/accountAuth.js"
+      ]
+    },
+    {
+      "id": "server-endpoints",
+      "label": "server/endpoints",
+      "path": "server/endpoints",
+      "files": 4,
+      "loc": 478,
+      "fanIn": 1,
+      "fanOut": 2,
+      "instability": 0.667,
+      "entry": [
+        "server/endpoints/chemical.js",
+        "server/endpoints/fertilizer.js",
+        "server/endpoints/pest.js"
+      ]
+    },
+    {
+      "id": "server-middleware",
+      "label": "server/middleware",
+      "path": "server/middleware",
+      "files": 7,
+      "loc": 387,
+      "fanIn": 1,
+      "fanOut": 2,
+      "instability": 0.667,
+      "entry": [
+        "server/middleware/accessGuard.js",
+        "server/middleware/authorizer.js",
+        "server/middleware/doctorScope.js"
+      ]
+    },
+    {
+      "id": "server-mqtt",
+      "label": "server/mqtt",
+      "path": "server/mqtt",
+      "files": 1,
+      "loc": 166,
+      "fanIn": 1,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "server/mqtt/mqttBridge.js"
+      ]
+    },
+    {
+      "id": "sysmonitor",
+      "label": "sysmonitor",
+      "path": "sysmonitor",
+      "files": 1,
+      "loc": 81,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "sysmonitor/heartbeat.js"
+      ]
+    }
+  ],
+  "fileModules": {
+    ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs": "github-modernize",
+    "API/api_line_gap.js": "api",
+    "InitEnv/setupEnv.js": "initenv",
+    "app/src/SocketIO.jsx": "app-src",
+    "app/src/ThemeProvider.jsx": "app-src",
+    "app/src/assets/components/ApproveDialogApp.jsx": "app-src-assets",
+    "app/src/assets/components/DatePickerAccept.jsx": "app-src-assets",
+    "app/src/assets/components/DatePickerApp.jsx": "app-src-assets",
+    "app/src/assets/components/DateRange.jsx": "app-src-assets",
+    "app/src/assets/components/PopupApp.jsx": "app-src-assets",
+    "app/src/assets/components/SelectApp.jsx": "app-src-assets",
+    "app/src/assets/components/TimePickerApp.jsx": "app-src-assets",
+    "app/src/assets/components/device-management/addDevice.jsx": "app-src-assets",
+    "app/src/assets/components/device-management/deleteDevice.jsx": "app-src-assets",
+    "app/src/assets/components/device-management/devices.jsx": "app-src-assets",
+    "app/src/assets/components/device-management/index.jsx": "app-src-assets",
+    "app/src/assets/components/ecph-management/index.jsx": "app-src-assets",
+    "app/src/assets/components/form-manage/ListManageDoctor.js": "app-src-assets",
+    "app/src/assets/components/form-manage/ReportDetailEdit.js": "app-src-assets",
+    "app/src/assets/components/pump-management/components/HistoryPanel.jsx": "app-src-assets",
+    "app/src/assets/components/pump-management/components/ManualControl.jsx": "app-src-assets",
+    "app/src/assets/components/pump-management/components/ScheduleControl.jsx": "app-src-assets",
+    "app/src/assets/components/pump-management/components/ScheduleList.jsx": "app-src-assets",
+    "app/src/assets/components/pump-management/components/ToggleSwitch.jsx": "app-src-assets",
+    "app/src/assets/components/pump-management/index.jsx": "app-src-assets",
+    "app/src/assets/components/schedule-management/schedulePlants/dialog/index.jsx": "app-src-assets",
+    "app/src/assets/components/schedule-management/schedulePlants/dialog/types/fertilizer.jsx": "app-src-assets",
+    "app/src/assets/components/schedule-management/schedulePlants/dialog/types/pest.jsx": "app-src-assets",
+    "app/src/assets/components/schedule-management/schedulePlants/index.jsx": "app-src-assets",
+    "app/src/assets/components/schedule-management/schedules.jsx": "app-src-assets",
+    "app/src/assets/components/sensor/EcPh.jsx": "app-src-assets",
+    "app/src/assets/components/sensor/Gap.js": "app-src-assets",
+    "app/src/assets/components/sensor/Weather.jsx": "app-src-assets",
+    "app/src/assets/components/sensor/chart/index.jsx": "app-src-assets",
+    "app/src/assets/components/sensor/house.js": "app-src-assets",
+    "app/src/assets/components/sensor/pump.js": "app-src-assets",
+    "app/src/assets/components/sensor/station.js": "app-src-assets",
+    "app/src/assets/components/station-management/house/index.jsx": "app-src-assets",
+    "app/src/assets/components/station-management/house/manageDevices.jsx": "app-src-assets",
+    "app/src/assets/components/station-management/house/pumpControl.jsx": "app-src-assets",
+    "app/src/assets/components/station-management/manageDeviceWeatherStation.jsx": "app-src-assets",
+    "app/src/assets/components/useRoyalGAP.jsx": "app-src-assets",
+    "app/src/assets/components/weather-management/index.jsx": "app-src-assets",
+    "app/src/assets/components/weather-management/table.jsx": "app-src-assets",
+    "app/src/assets/core/DateGAP.jsx": "app-src-assets",
+    "app/src/assets/core/RoyalGapUtil.jsx": "app-src-assets",
+    "app/src/assets/js/Export.js": "app-src-assets",
+    "app/src/assets/js/module.js": "app-src-assets",
+    "app/src/assets/js/moduleClient.js": "app-src-assets",
+    "app/src/assets/js/requestAPI.jsx": "app-src-assets",
+    "app/src/env.js": "app-src",
+    "app/src/web/admin/index.js": "app-src-web",
+    "app/src/web/admin/src/Admin.js": "app-src-web-admin-src",
+    "app/src/web/admin/src/AdminDashboardLayout.js": "app-src-web-admin-src",
+    "app/src/web/admin/src/AdminHeader.js": "app-src-web-admin-src",
+    "app/src/web/admin/src/AdminSidebar.js": "app-src-web-admin-src",
+    "app/src/web/admin/src/Login.js": "app-src-web-admin-src",
+    "app/src/web/admin/src/backup/Admin.js": "app-src-web-admin-src-backup",
+    "app/src/web/admin/src/backup/Feedback.js": "app-src-web-admin-src-backup",
+    "app/src/web/admin/src/backup/listAdmin.js": "app-src-web-admin-src-backup",
+    "app/src/web/admin/src/backup/listDoctor.js": "app-src-web-admin-src-backup",
+    "app/src/web/admin/src/backup/navAdmin.js": "app-src-web-admin-src-backup",
+    "app/src/web/admin/src/backup/plusDoctor.js": "app-src-web-admin-src-backup",
+    "app/src/web/admin/src/main.js": "app-src-web-admin-src",
+    "app/src/web/admin/src/navFirst.js": "app-src-web-admin-src",
+    "app/src/web/admin/src/navTop/desktop.js": "app-src-web-admin-src-navtop",
+    "app/src/web/admin/src/page/ListData.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/PageTemplate.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/admin/ManagePage.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/admin/ShowBecause.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/data/EditPage.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/data/ManagePage.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/data/types/Plant.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/data/types/chemical.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/data/types/pest.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/data/types/station.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/doctor/ManagePage.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/doctor/ManageRole.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/doctor/ShowBecause.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/form/AddGapModalAdmin.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/form/DetailEdit.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/form/ManagePopup.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/form/PageFormPlantAdmin.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/form/form.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/form/schedules/SchedulesPageAdmin.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/group/GroupHistoryModal.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/group/InsertGroup.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/group/ManageGroup.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/group/PageGroup.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/profile/Profile.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/report/InsertGraph.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/report/InsertReport.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/report/admin-access-logs/index.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/report/statistics/InsertStatistics.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/report/statistics/buttonChange.js": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/report/user-access-logs/index.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/report/user-access-logs/logs.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/schedule/index.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/schedule/schedulePlants/index.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/schedule/schedules.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/station/houses/index.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/page/station/index.jsx": "app-src-web-admin-src-page",
+    "app/src/web/admin/src/sesionOut.js": "app-src-web-admin-src",
+    "app/src/web/doctor/index.js": "app-src-web",
+    "app/src/web/doctor/src/DashboardLayout.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/Doctor.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/DoctorHeader.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/Login.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/PageTemplate.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/Sidebar.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/backup/DetailDoctor.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/backup/DetailFarmer.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/backup/FormFarm.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/backup/ListForm.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/backup/ListProfileCV.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/backup/PushFramer.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/backup/listFramer.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/backup/navDoctor.js": "app-src-web-doctor-src-backup",
+    "app/src/web/doctor/src/lastRole.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/main.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/navFirst.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/navTop/desktop.js": "app-src-web-doctor-src-navtop",
+    "app/src/web/doctor/src/notifyTarget.js": "app-src-web-doctor-src",
+    "app/src/web/doctor/src/page/data/DataHistoryModal.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/data/Insert/ConfirmInsert.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/data/Insert/InsertPage.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/data/ManageData.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/data/PageData.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/data/search/SearchPage.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/farmer/ListProfile.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/farmer/ManagePopup.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/farmer/PageFarmer.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/farmer/SelectConvert.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/farmer/editProfile/editProfile.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/farmer/message/Message.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/form/DetailEdit.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/form/ManagePopup.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/form/PageFormBackup.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/form/PageFormPlant.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/form/formplant/AddGapModal.jsx": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/form/formplant/index.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/form/schedules/SchedulesPageDoctor.jsx": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/group/GroupHistoryModal.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/group/InsertGroup.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/group/ManageGroup.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/group/PageGroup.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/modules.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/profile/Profile.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/report/InsertGraph.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/report/InsertReport.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/report/report.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/report/statistics/InsertStatistics.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/report/statistics/buttonChange.js": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/schedule/index.jsx": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/schedule/schedulePlants/index.jsx": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/schedule/schedules.jsx": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/station/houses/index.jsx": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/page/station/index.jsx": "app-src-web-doctor-src-page",
+    "app/src/web/doctor/src/sesionOut.js": "app-src-web-doctor-src",
+    "app/src/web/farmer/index.js": "app-src-web",
+    "app/src/web/farmer/router.jsx": "app-src-web",
+    "app/src/web/farmer/src/HouseList/houses.jsx": "app-src-web-farmer-src-houselist",
+    "app/src/web/farmer/src/HouseList/index.jsx": "app-src-web-farmer-src-houselist",
+    "app/src/web/farmer/src/HouseList/setup/index.jsx": "app-src-web-farmer-src-houselist",
+    "app/src/web/farmer/src/PopupAlert.js": "app-src-web-farmer-src",
+    "app/src/web/farmer/src/content/DataForm/DataForm.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/DetailEdit.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/EcphForm/EcphForm.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/DetailFactor.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/EditFactor.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/Insert.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/InsertFactor.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/ListFactor.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/card/chemical.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/card/fertilizer.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/edit.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Factor/templatePopup.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Gaps/GapCardList.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Gaps/InsertPlant.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Gaps/MenuPlant.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Gaps/index.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/House/House.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/InformationReport.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/PDF/index.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Pump/index.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Report/Report.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Schedules/index.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Sensor/index.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Sensor/sensor.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Success/ListSuccess.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Success/Success.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/Success/successEdit.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/TemplateList.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/backup/navFirst.js": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/index.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/outlet.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/template/page/index.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/content/warpperPage.jsx": "app-src-web-farmer-src-content",
+    "app/src/web/farmer/src/houseFile/House.js": "app-src-web-farmer-src-housefile",
+    "app/src/web/farmer/src/main.js": "app-src-web-farmer-src",
+    "app/src/web/farmer/src/method.js": "app-src-web-farmer-src",
+    "app/src/web/farmer/src/nonLine.js": "app-src-web-farmer-src",
+    "app/src/web/farmer/src/singupFile/Signup.js": "app-src-web-farmer-src-singupfile",
+    "app/src/web/farmer/src/weather-station/index.jsx": "app-src-web-farmer-src-weather-station",
+    "config/env.js": "config",
+    "config/getHttpsConfig.js": "config",
+    "config/jest/babelTransform.js": "config-jest",
+    "config/jest/cssTransform.js": "config-jest",
+    "config/jest/fileTransform.js": "config-jest",
+    "config/modules.js": "config",
+    "config/paths.js": "config",
+    "config/webpack.config.js": "config",
+    "config/webpack/persistentCache/createEnvironmentHash.js": "config-webpack",
+    "config/webpackDevServer.config.js": "config",
+    "createRichMENU_IN_MessAPI/richMenu.js": "createrichmenu_in_messapi",
+    "scripts/build.js": "scripts",
+    "scripts/migrate.js": "scripts",
+    "scripts/start.js": "scripts",
+    "scripts/test.js": "scripts",
+    "server/apiAddDevice.js": "server",
+    "server/apiAdmin.js": "server",
+    "server/apiDoctor.js": "server",
+    "server/apiEcph.js": "server",
+    "server/apiFarmer.js": "server",
+    "server/apiGreenhouse.js": "server",
+    "server/apiMessaging.js": "server",
+    "server/apiPump.js": "server",
+    "server/apiWeatherGreenhouse.js": "server",
+    "server/apiWeatherStation.js": "server",
+    "server/apifunc.js": "server",
+    "server/appRun.js": "server",
+    "server/callServices.js": "server",
+    "server/configExpress.js": "server",
+    "server/configLine.js": "server",
+    "server/connectPool.js": "server",
+    "server/core/accountAuth.js": "server-core",
+    "server/core/authorize.js": "server-core",
+    "server/core/corn.js": "server-core",
+    "server/core/corns/checkMismatch.js": "server-core",
+    "server/core/corns/checkUnrecorded.js": "server-core",
+    "server/core/corns/plantingScheduleReminder.js": "server-core",
+    "server/core/corns/schedulePlan.js": "server-core",
+    "server/core/doctorNotify.js": "server-core",
+    "server/core/env.js": "server-core",
+    "server/core/imageUrl.js": "server-core",
+    "server/core/lineAuth.js": "server-core",
+    "server/core/mapsLink.js": "server-core",
+    "server/core/messageLineTemplate.js": "server-core",
+    "server/core/safeUpdate.js": "server-core",
+    "server/core/sessionLogin.js": "server-core",
+    "server/core/util.js": "server-core",
+    "server/dbConfig.js": "server",
+    "server/endpoints/chemical.js": "server-endpoints",
+    "server/endpoints/fertilizer.js": "server-endpoints",
+    "server/endpoints/pest.js": "server-endpoints",
+    "server/endpoints/schedules.js": "server-endpoints",
+    "server/middleware/accessGuard.js": "server-middleware",
+    "server/middleware/authorizer.js": "server-middleware",
+    "server/middleware/doctorScope.js": "server-middleware",
+    "server/middleware/loginRateLimit.js": "server-middleware",
+    "server/middleware/ownershipGuard.js": "server-middleware",
+    "server/middleware/stripPasswords.js": "server-middleware",
+    "server/middleware/userAccessLogs.js": "server-middleware",
+    "server/mqtt/mqttBridge.js": "server-mqtt",
+    "server/reactServ.js": "server",
+    "server/reportToAdmin.js": "server",
+    "server/routerApi.js": "server",
+    "server/server.js": "server",
+    "server/serverNgrok.js": "server",
+    "server/webSocket.js": "server",
+    "sysmonitor/heartbeat.js": "sysmonitor"
+  },
+  "edges": [
+    {
+      "from": "app-src-assets",
+      "to": "app-src",
+      "weight": 10,
+      "kinds": {
+        "eager": 10,
+        "static": 10
+      },
+      "evidence": [
+        {
+          "file": "app/src/assets/components/device-management/devices.jsx",
+          "line": 2,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/assets/components/device-management/index.jsx",
+          "line": 2,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/assets/components/pump-management/components/HistoryPanel.jsx",
+          "line": 4,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/assets/components/station-management/house/index.jsx",
+          "line": 7,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/assets/components/station-management/house/manageDevices.jsx",
+          "line": 4,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src",
+      "weight": 7,
+      "kinds": {
+        "eager": 7,
+        "static": 7
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/index.js",
+          "line": 6,
+          "to": "app/src/ThemeProvider.jsx"
+        },
+        {
+          "file": "app/src/web/admin/index.js",
+          "line": 8,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/doctor/index.js",
+          "line": 5,
+          "to": "app/src/ThemeProvider.jsx"
+        },
+        {
+          "file": "app/src/web/doctor/index.js",
+          "line": 7,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/farmer/index.js",
+          "line": 3,
+          "to": "app/src/ThemeProvider.jsx"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-admin-src",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/index.js",
+          "line": 5,
+          "to": "app/src/web/admin/src/main.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-doctor-src",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/index.js",
+          "line": 4,
+          "to": "app/src/web/doctor/src/main.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-farmer-src",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 3,
+          "to": "app/src/web/farmer/src/main.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-farmer-src-content",
+      "weight": 16,
+      "kinds": {
+        "eager": 16,
+        "static": 16
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 9,
+          "to": "app/src/web/farmer/src/content/index.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 10,
+          "to": "app/src/web/farmer/src/content/Gaps/index.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 11,
+          "to": "app/src/web/farmer/src/content/Gaps/MenuPlant.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 12,
+          "to": "app/src/web/farmer/src/content/warpperPage.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 13,
+          "to": "app/src/web/farmer/src/content/Factor/ListFactor.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-farmer-src-housefile",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 6,
+          "to": "app/src/web/farmer/src/houseFile/House.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-farmer-src-houselist",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 7,
+          "to": "app/src/web/farmer/src/HouseList/index.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 23,
+          "to": "app/src/web/farmer/src/HouseList/houses.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 24,
+          "to": "app/src/web/farmer/src/HouseList/setup/index.jsx"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-farmer-src-singupfile",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 5,
+          "to": "app/src/web/farmer/src/singupFile/Signup.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web",
+      "to": "app-src-web-farmer-src-weather-station",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/router.jsx",
+          "line": 8,
+          "to": "app/src/web/farmer/src/weather-station/index.jsx"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src",
+      "to": "app-src",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 13,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/admin/src/AdminSidebar.js",
+          "line": 3,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/admin/src/Login.js",
+          "line": 5,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src",
+      "to": "app-src-assets",
+      "weight": 10,
+      "kinds": {
+        "eager": 10,
+        "static": 10
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 2,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 3,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/AdminDashboardLayout.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/AdminDashboardLayout.js",
+          "line": 9,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/admin/src/AdminHeader.js",
+          "line": 3,
+          "to": "app/src/assets/js/moduleClient.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src",
+      "to": "app-src-web-admin-src-page",
+      "weight": 11,
+      "kinds": {
+        "eager": 11,
+        "static": 11
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 7,
+          "to": "app/src/web/admin/src/page/PageTemplate.js"
+        },
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 10,
+          "to": "app/src/web/admin/src/page/schedule/index.jsx"
+        },
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 11,
+          "to": "app/src/web/admin/src/page/schedule/schedules.jsx"
+        },
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 12,
+          "to": "app/src/web/admin/src/page/schedule/schedulePlants/index.jsx"
+        },
+        {
+          "file": "app/src/web/admin/src/Admin.js",
+          "line": 14,
+          "to": "app/src/web/admin/src/page/station/index.jsx"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-backup",
+      "to": "app-src-assets",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/backup/listAdmin.js",
+          "line": 3,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/backup/listDoctor.js",
+          "line": 3,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/backup/plusDoctor.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-backup",
+      "to": "app-src-web-admin-src",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/backup/listAdmin.js",
+          "line": 7,
+          "to": "app/src/web/admin/src/sesionOut.js"
+        },
+        {
+          "file": "app/src/web/admin/src/backup/listDoctor.js",
+          "line": 7,
+          "to": "app/src/web/admin/src/sesionOut.js"
+        },
+        {
+          "file": "app/src/web/admin/src/backup/plusDoctor.js",
+          "line": 5,
+          "to": "app/src/web/admin/src/sesionOut.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-navtop",
+      "to": "app-src",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/navTop/desktop.js",
+          "line": 9,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-navtop",
+      "to": "app-src-assets",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/navTop/desktop.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/navTop/desktop.js",
+          "line": 5,
+          "to": "app/src/assets/js/module.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-navtop",
+      "to": "app-src-web-admin-src",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/navTop/desktop.js",
+          "line": 3,
+          "to": "app/src/web/admin/src/Login.js"
+        },
+        {
+          "file": "app/src/web/admin/src/navTop/desktop.js",
+          "line": 7,
+          "to": "app/src/web/admin/src/navFirst.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-navtop",
+      "to": "app-src-web-admin-src-page",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/navTop/desktop.js",
+          "line": 8,
+          "to": "app/src/web/admin/src/page/profile/Profile.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-page",
+      "to": "app-src",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/page/form/ManagePopup.js",
+          "line": 10,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/report/user-access-logs/index.jsx",
+          "line": 6,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-page",
+      "to": "app-src-assets",
+      "weight": 66,
+      "kinds": {
+        "eager": 66,
+        "static": 66
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/page/ListData.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/ListData.js",
+          "line": 4,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/PageTemplate.js",
+          "line": 6,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/admin/ManagePage.js",
+          "line": 213,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/admin/ManagePage.js",
+          "line": 216,
+          "to": "app/src/assets/js/module.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-admin-src-page",
+      "to": "app-src-web-admin-src",
+      "weight": 11,
+      "kinds": {
+        "eager": 11,
+        "static": 11
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/admin/src/page/form/ManagePopup.js",
+          "line": 8,
+          "to": "app/src/web/admin/src/Admin.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/form/form.js",
+          "line": 5,
+          "to": "app/src/web/admin/src/Admin.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/group/PageGroup.js",
+          "line": 3,
+          "to": "app/src/web/admin/src/Admin.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/report/InsertGraph.js",
+          "line": 3,
+          "to": "app/src/web/admin/src/Admin.js"
+        },
+        {
+          "file": "app/src/web/admin/src/page/report/InsertReport.js",
+          "line": 3,
+          "to": "app/src/web/admin/src/Admin.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src",
+      "to": "app-src",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/Doctor.js",
+          "line": 15,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/Login.js",
+          "line": 7,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/Sidebar.js",
+          "line": 3,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/notifyTarget.js",
+          "line": 1,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src",
+      "to": "app-src-assets",
+      "weight": 11,
+      "kinds": {
+        "eager": 11,
+        "static": 11
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/DashboardLayout.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/DashboardLayout.js",
+          "line": 8,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/Doctor.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/DoctorHeader.js",
+          "line": 4,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/DoctorHeader.js",
+          "line": 5,
+          "to": "app/src/assets/js/module.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src",
+      "to": "app-src-web-doctor-src-page",
+      "weight": 21,
+      "kinds": {
+        "eager": 21,
+        "static": 21
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/DashboardLayout.js",
+          "line": 9,
+          "to": "app/src/web/doctor/src/page/form/ManagePopup.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/Doctor.js",
+          "line": 8,
+          "to": "app/src/web/doctor/src/page/form/PageFormPlant.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/Doctor.js",
+          "line": 9,
+          "to": "app/src/web/doctor/src/page/farmer/PageFarmer.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/Doctor.js",
+          "line": 10,
+          "to": "app/src/web/doctor/src/page/data/PageData.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/Doctor.js",
+          "line": 12,
+          "to": "app/src/web/doctor/src/page/schedule/index.jsx"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-backup",
+      "to": "app-src-assets",
+      "weight": 7,
+      "kinds": {
+        "eager": 7,
+        "static": 7
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/backup/DetailFarmer.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/backup/DetailFarmer.js",
+          "line": 3,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/backup/PushFramer.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/backup/PushFramer.js",
+          "line": 3,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/backup/listFramer.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-backup",
+      "to": "app-src-web-doctor-src",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/backup/navDoctor.js",
+          "line": 4,
+          "to": "app/src/web/doctor/src/Login.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/backup/navDoctor.js",
+          "line": 9,
+          "to": "app/src/web/doctor/src/sesionOut.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-navtop",
+      "to": "app-src",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 12,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-navtop",
+      "to": "app-src-assets",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 4,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 9,
+          "to": "app/src/assets/js/module.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-navtop",
+      "to": "app-src-web-doctor-src",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 2,
+          "to": "app/src/web/doctor/src/Login.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 3,
+          "to": "app/src/web/doctor/src/sesionOut.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 8,
+          "to": "app/src/web/doctor/src/navFirst.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 11,
+          "to": "app/src/web/doctor/src/Doctor.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-navtop",
+      "to": "app-src-web-doctor-src-page",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/navTop/desktop.js",
+          "line": 10,
+          "to": "app/src/web/doctor/src/page/profile/Profile.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-page",
+      "to": "app-src",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/page/farmer/ListProfile.js",
+          "line": 3,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/farmer/message/Message.js",
+          "line": 5,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/form/ManagePopup.js",
+          "line": 10,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-page",
+      "to": "app-src-assets",
+      "weight": 60,
+      "kinds": {
+        "eager": 60,
+        "static": 60
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/page/data/DataHistoryModal.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/data/Insert/ConfirmInsert.js",
+          "line": 3,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/data/Insert/ConfirmInsert.js",
+          "line": 4,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/data/Insert/InsertPage.js",
+          "line": 2,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/data/ManageData.js",
+          "line": 3,
+          "to": "app/src/assets/js/module.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-doctor-src-page",
+      "to": "app-src-web-doctor-src",
+      "weight": 10,
+      "kinds": {
+        "eager": 10,
+        "static": 10
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/doctor/src/page/farmer/ManagePopup.js",
+          "line": 9,
+          "to": "app/src/web/doctor/src/Doctor.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/form/ManagePopup.js",
+          "line": 8,
+          "to": "app/src/web/doctor/src/Doctor.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/form/PageFormPlant.js",
+          "line": 15,
+          "to": "app/src/web/doctor/src/Doctor.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/form/formplant/index.js",
+          "line": 5,
+          "to": "app/src/web/doctor/src/Doctor.js"
+        },
+        {
+          "file": "app/src/web/doctor/src/page/report/statistics/buttonChange.js",
+          "line": 5,
+          "to": "app/src/web/doctor/src/Doctor.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src",
+      "to": "app-src-assets",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/main.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/main.js",
+          "line": 3,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/method.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-content",
+      "to": "app-src",
+      "weight": 5,
+      "kinds": {
+        "eager": 5,
+        "static": 5
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/content/Gaps/MenuPlant.jsx",
+          "line": 7,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/Pump/index.jsx",
+          "line": 5,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/Schedules/index.jsx",
+          "line": 4,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/Sensor/index.jsx",
+          "line": 8,
+          "to": "app/src/env.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/outlet.jsx",
+          "line": 8,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-content",
+      "to": "app-src-assets",
+      "weight": 48,
+      "kinds": {
+        "eager": 48,
+        "static": 48
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/content/DataForm/DataForm.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/DataForm/DataForm.js",
+          "line": 5,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/DetailEdit.js",
+          "line": 3,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/DetailEdit.js",
+          "line": 5,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/EcphForm/EcphForm.js",
+          "line": 4,
+          "to": "app/src/assets/components/ecph-management/index.jsx"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-content",
+      "to": "app-src-web-farmer-src",
+      "weight": 22,
+      "kinds": {
+        "eager": 22,
+        "static": 22
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/content/DataForm/DataForm.js",
+          "line": 3,
+          "to": "app/src/web/farmer/src/method.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/DataForm/DataForm.js",
+          "line": 9,
+          "to": "app/src/web/farmer/src/main.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/DetailEdit.js",
+          "line": 4,
+          "to": "app/src/web/farmer/src/method.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/Factor/EditFactor.js",
+          "line": 4,
+          "to": "app/src/web/farmer/src/method.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/content/Factor/InsertFactor.js",
+          "line": 4,
+          "to": "app/src/web/farmer/src/method.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-housefile",
+      "to": "app-src-assets",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/houseFile/House.js",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/houseFile/House.js",
+          "line": 3,
+          "to": "app/src/assets/js/module.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-housefile",
+      "to": "app-src-web-farmer-src",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/houseFile/House.js",
+          "line": 6,
+          "to": "app/src/web/farmer/src/main.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-houselist",
+      "to": "app-src",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/HouseList/setup/index.jsx",
+          "line": 6,
+          "to": "app/src/env.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-houselist",
+      "to": "app-src-assets",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/HouseList/houses.jsx",
+          "line": 2,
+          "to": "app/src/assets/js/moduleClient.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/HouseList/setup/index.jsx",
+          "line": 2,
+          "to": "app/src/assets/components/device-management/index.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/src/HouseList/setup/index.jsx",
+          "line": 3,
+          "to": "app/src/assets/js/moduleClient.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-singupfile",
+      "to": "app-src-assets",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/singupFile/Signup.js",
+          "line": 2,
+          "to": "app/src/assets/js/module.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/singupFile/Signup.js",
+          "line": 5,
+          "to": "app/src/assets/js/moduleClient.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-singupfile",
+      "to": "app-src-web-farmer-src",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/singupFile/Signup.js",
+          "line": 6,
+          "to": "app/src/web/farmer/src/method.js"
+        },
+        {
+          "file": "app/src/web/farmer/src/singupFile/Signup.js",
+          "line": 8,
+          "to": "app/src/web/farmer/src/main.js"
+        }
+      ]
+    },
+    {
+      "from": "app-src-web-farmer-src-weather-station",
+      "to": "app-src-assets",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "app/src/web/farmer/src/weather-station/index.jsx",
+          "line": 2,
+          "to": "app/src/assets/components/weather-management/index.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/src/weather-station/index.jsx",
+          "line": 5,
+          "to": "app/src/assets/js/requestAPI.jsx"
+        },
+        {
+          "file": "app/src/web/farmer/src/weather-station/index.jsx",
+          "line": 6,
+          "to": "app/src/assets/js/module.js"
+        }
+      ]
+    },
+    {
+      "from": "config",
+      "to": "config-webpack",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "require": 1
+      },
+      "evidence": [
+        {
+          "file": "config/webpack.config.js",
+          "line": 29,
+          "to": "config/webpack/persistentCache/createEnvironmentHash.js"
+        }
+      ]
+    },
+    {
+      "from": "scripts",
+      "to": "config",
+      "weight": 9,
+      "kinds": {
+        "eager": 9,
+        "require": 9
+      },
+      "evidence": [
+        {
+          "file": "scripts/build.js",
+          "line": 15,
+          "to": "config/env.js"
+        },
+        {
+          "file": "scripts/build.js",
+          "line": 22,
+          "to": "config/webpack.config.js"
+        },
+        {
+          "file": "scripts/build.js",
+          "line": 23,
+          "to": "config/paths.js"
+        },
+        {
+          "file": "scripts/start.js",
+          "line": 15,
+          "to": "config/env.js"
+        },
+        {
+          "file": "scripts/start.js",
+          "line": 31,
+          "to": "config/paths.js"
+        }
+      ]
+    },
+    {
+      "from": "server",
+      "to": "server-core",
+      "weight": 31,
+      "kinds": {
+        "eager": 31,
+        "require": 31
+      },
+      "evidence": [
+        {
+          "file": "server/apiAdmin.js",
+          "line": 5,
+          "to": "server/core/env.js"
+        },
+        {
+          "file": "server/apiAdmin.js",
+          "line": 8,
+          "to": "server/core/accountAuth.js"
+        },
+        {
+          "file": "server/apiAdmin.js",
+          "line": 9,
+          "to": "server/core/safeUpdate.js"
+        },
+        {
+          "file": "server/apiAdmin.js",
+          "line": 10,
+          "to": "server/core/messageLineTemplate.js"
+        },
+        {
+          "file": "server/apiAdmin.js",
+          "line": 11,
+          "to": "server/core/sessionLogin.js"
+        }
+      ]
+    },
+    {
+      "from": "server",
+      "to": "server-endpoints",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "require": 4
+      },
+      "evidence": [
+        {
+          "file": "server/configExpress.js",
+          "line": 41,
+          "to": "server/endpoints/schedules.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 42,
+          "to": "server/endpoints/fertilizer.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 43,
+          "to": "server/endpoints/chemical.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 44,
+          "to": "server/endpoints/pest.js"
+        }
+      ]
+    },
+    {
+      "from": "server",
+      "to": "server-middleware",
+      "weight": 7,
+      "kinds": {
+        "eager": 7,
+        "require": 7
+      },
+      "evidence": [
+        {
+          "file": "server/configExpress.js",
+          "line": 6,
+          "to": "server/middleware/ownershipGuard.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 26,
+          "to": "server/middleware/userAccessLogs.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 27,
+          "to": "server/middleware/authorizer.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 28,
+          "to": "server/middleware/stripPasswords.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 29,
+          "to": "server/middleware/doctorScope.js"
+        }
+      ]
+    },
+    {
+      "from": "server",
+      "to": "server-mqtt",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "require": 2
+      },
+      "evidence": [
+        {
+          "file": "server/appRun.js",
+          "line": 4,
+          "to": "server/mqtt/mqttBridge.js"
+        },
+        {
+          "file": "server/configExpress.js",
+          "line": 1,
+          "to": "server/mqtt/mqttBridge.js"
+        }
+      ]
+    },
+    {
+      "from": "server-core",
+      "to": "server",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "require": 4
+      },
+      "evidence": [
+        {
+          "file": "server/core/authorize.js",
+          "line": 3,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/core/corn.js",
+          "line": 5,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/core/corn.js",
+          "line": 6,
+          "to": "server/configLine.js"
+        },
+        {
+          "file": "server/core/corns/checkMismatch.js",
+          "line": 6,
+          "to": "server/configLine.js"
+        }
+      ]
+    },
+    {
+      "from": "server-endpoints",
+      "to": "server",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "require": 4
+      },
+      "evidence": [
+        {
+          "file": "server/endpoints/chemical.js",
+          "line": 4,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/endpoints/fertilizer.js",
+          "line": 4,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/endpoints/pest.js",
+          "line": 4,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/endpoints/schedules.js",
+          "line": 4,
+          "to": "server/connectPool.js"
+        }
+      ]
+    },
+    {
+      "from": "server-endpoints",
+      "to": "server-core",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "require": 2
+      },
+      "evidence": [
+        {
+          "file": "server/endpoints/schedules.js",
+          "line": 5,
+          "to": "server/core/authorize.js"
+        },
+        {
+          "file": "server/endpoints/schedules.js",
+          "line": 7,
+          "to": "server/core/env.js"
+        }
+      ]
+    },
+    {
+      "from": "server-middleware",
+      "to": "server",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "require": 4
+      },
+      "evidence": [
+        {
+          "file": "server/middleware/authorizer.js",
+          "line": 1,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/middleware/doctorScope.js",
+          "line": 3,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/middleware/ownershipGuard.js",
+          "line": 3,
+          "to": "server/connectPool.js"
+        },
+        {
+          "file": "server/middleware/userAccessLogs.js",
+          "line": 1,
+          "to": "server/connectPool.js"
+        }
+      ]
+    },
+    {
+      "from": "server-middleware",
+      "to": "server-core",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "require": 1
+      },
+      "evidence": [
+        {
+          "file": "server/middleware/authorizer.js",
+          "line": 2,
+          "to": "server/core/authorize.js"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 546,
+    "outside": 0,
+    "unknown": 141,
+    "opaque": 8
+  }
+}
