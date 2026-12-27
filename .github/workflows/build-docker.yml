@@ -1,0 +1,45 @@
+name: Build Docker Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Deployment stage
+        type: choice
+        options:
+          - uat
+          - prod
+        default: uat
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      STAGE: ${{ inputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and save image
+        env:
+          APP_BUILD_ENV: ${{ secrets[format('GAPV4_BUILD_ENV_{0}', inputs.stage)] }}
+        run: |
+          if [[ -z "$APP_BUILD_ENV" ]]; then
+            echo "::error::Set GAPV4_BUILD_ENV_${STAGE^^} to the frontend build settings for this stage."
+            exit 1
+          fi
+          docker buildx build --load \
+            --file deploy/Dockerfile \
+            --build-arg "STAGE=$STAGE" \
+            --secret id=appenv,env=APP_BUILD_ENV \
+            --tag "gapv4-app:$STAGE" .
+          docker save --output "gapv4-$STAGE.tar" "gapv4-app:$STAGE"
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: gapv4-docker-image-${{ inputs.stage }}
+          path: gapv4-${{ inputs.stage }}.tar
+          if-no-files-found: error
